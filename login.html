@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="ABYSS+ デモ — アイデンティティ選択" />
+    <title>ABYSS+ | アイデンティティ選択</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Noto+Sans+JP:wght@400;500&family=Space+Grotesk:wght@400;500&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+  </head>
+  <body class="dash-page login-page">
+    <div class="dash-bg-grid" aria-hidden="true"></div>
+    <div class="login-vignette" aria-hidden="true"></div>
+
+    <main class="login-shell">
+      <div class="login-portal">
+        <header class="login-hero">
+          <p class="login-protocol" lang="en">MEMBER GATE · SESSION SELECT</p>
+          <p class="login-brand" lang="en">ABYSS+</p>
+          <div class="login-brand-rule" aria-hidden="true"></div>
+          <p class="login-tagline">会員認証（デモ）</p>
+          <h1 class="login-heading">アクセスする階層を選択</h1>
+          <p class="login-sub">選択したアイデンティティでマイページへ遷移します</p>
+        </header>
+
+        <ul class="login-identities login-identities--tiered" id="identityList">
+          <li>
+            <button type="button" class="login-identity" data-plan="A">
+              <span class="login-identity__rail" aria-hidden="true"></span>
+              <span class="login-identity__body">
+                <span class="login-identity__tier">A</span>
+                <span class="login-identity__code" lang="en">AWAKE</span>
+                <span class="login-identity__name">アウェイク</span>
+              </span>
+              <span class="login-identity__corner login-identity__corner--tl" aria-hidden="true"></span>
+              <span class="login-identity__corner login-identity__corner--br" aria-hidden="true"></span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="login-identity" data-plan="B">
+              <span class="login-identity__rail" aria-hidden="true"></span>
+              <span class="login-identity__body">
+                <span class="login-identity__tier">B</span>
+                <span class="login-identity__code" lang="en">BLANK</span>
+                <span class="login-identity__name">ブランク</span>
+              </span>
+              <span class="login-identity__corner login-identity__corner--tl" aria-hidden="true"></span>
+              <span class="login-identity__corner login-identity__corner--br" aria-hidden="true"></span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="login-identity" data-plan="Y">
+              <span class="login-identity__rail" aria-hidden="true"></span>
+              <span class="login-identity__body">
+                <span class="login-identity__tier">Y</span>
+                <span class="login-identity__code" lang="en">YIELD</span>
+                <span class="login-identity__name">イールド</span>
+              </span>
+              <span class="login-identity__corner login-identity__corner--tl" aria-hidden="true"></span>
+              <span class="login-identity__corner login-identity__corner--br" aria-hidden="true"></span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="login-identity" data-plan="S">
+              <span class="login-identity__rail" aria-hidden="true"></span>
+              <span class="login-identity__body">
+                <span class="login-identity__tier">S</span>
+                <span class="login-identity__code" lang="en">SUBMERGE</span>
+                <span class="login-identity__name">サブマージ</span>
+              </span>
+              <span class="login-identity__corner login-identity__corner--tl" aria-hidden="true"></span>
+              <span class="login-identity__corner login-identity__corner--br" aria-hidden="true"></span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="login-identity login-identity--splus" data-plan="SPLUS">
+              <span class="login-identity__rail" aria-hidden="true"></span>
+              <span class="login-identity__body">
+                <span class="login-identity__tier">S+</span>
+                <span class="login-identity__code" lang="en">SECRET PLUS</span>
+                <span class="login-identity__name">シークレット+</span>
+              </span>
+              <span class="login-identity__corner login-identity__corner--tl" aria-hidden="true"></span>
+              <span class="login-identity__corner login-identity__corner--br" aria-hidden="true"></span>
+            </button>
+          </li>
+        </ul>
+
+        <footer class="login-footer">
+          <a class="login-back" href="index.html">サイトに戻る</a>
+        </footer>
+      </div>
+    </main>
+
+    <div
+      class="auth-overlay"
+      id="authOverlay"
+      role="status"
+      aria-live="assertive"
+      aria-hidden="true"
+    >
+      <div class="auth-overlay__frame">
+        <div class="auth-overlay__silhouette" aria-hidden="true"></div>
+        <div class="auth-overlay__scan" aria-hidden="true"></div>
+      </div>
+      <p class="auth-overlay__label" id="authPhase">生体スキャン · 神経照合</p>
+      <p class="auth-overlay__cipher" id="authCipher"></p>
+    </div>
+
+    <script>
+      (function () {
+        const overlay = document.getElementById("authOverlay");
+        const cipherEl = document.getElementById("authCipher");
+        const phaseEl = document.getElementById("authPhase");
+        const buttons = document.querySelectorAll(".login-identity[data-plan]");
+        const CHARSET =
+          "01ABCDEF0123456789⟨⟩∴∵※◇◆△▽□■αβγδεζηθλμσω";
+
+        let timer = null;
+        let cipherTimer = null;
+
+        function randomChunk(len) {
+          let s = "";
+          for (let i = 0; i < len; i++) {
+            s += CHARSET[(Math.random() * CHARSET.length) | 0];
+            if (i % 4 === 3) s += " ";
+          }
+          return s;
+        }
+
+        function runAuthSequence(plan, label) {
+          if (timer) clearTimeout(timer);
+          if (cipherTimer) clearInterval(cipherTimer);
+
+          overlay.classList.add("is-active");
+          overlay.setAttribute("aria-hidden", "false");
+          phaseEl.textContent = "生体スキャン · 神経照合";
+
+          let ticks = 0;
+          cipherTimer = window.setInterval(function () {
+            ticks++;
+            if (ticks < 18) {
+              cipherEl.textContent = randomChunk(140);
+            } else if (ticks < 28) {
+              phaseEl.textContent = "暗号解読 · セッション鍵";
+              cipherEl.textContent =
+                "0x" +
+                Array.from({ length: 48 }, () =>
+                  "0123456789abcdef"[(Math.random() * 16) | 0]
+                ).join("") +
+                "…";
+            } else {
+              cipherEl.textContent =
+                "解読完了 — 階層 " +
+                plan +
+                " / " +
+                label +
+                " — セッション確立";
+            }
+          }, 100);
+
+          timer = window.setTimeout(function () {
+            window.clearInterval(cipherTimer);
+            cipherTimer = null;
+            window.location.href =
+              "mypage.html?plan=" + encodeURIComponent(plan);
+          }, 3000);
+        }
+
+        buttons.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const plan = btn.getAttribute("data-plan");
+            const label =
+              btn.querySelector(".login-identity__name")?.textContent?.trim() ||
+              plan;
+            runAuthSequence(plan, label);
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="ABYSS — 湖畔の完全会員制サーマルリトリート。最新の熱環境制御と儀式の静けさ。"
+    />
+    <title>ABYSS | 完全会員制サウナリトリート</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/main.css" />
+  </head>
+  <body class="page">
+    <!-- 1. ヒーロー -->
+    <header class="hero" role="banner">
+      <div class="hero__bg" aria-hidden="true">
+        <img
+          class="hero__bg-image"
+          src="assets/hero-sauna.png"
+          alt=""
+          width="1024"
+          height="558"
+          fetchpriority="high"
+        />
+        <div class="hero__overlay"></div>
+      </div>
+      <div class="hero__inner">
+        <p class="hero__logo" lang="en">ABYSS</p>
+        <ul class="hero__tags" aria-label="キーワード">
+          <li class="hero__tag">THE DEEP</li>
+          <li class="hero__tag" aria-hidden="true">|</li>
+          <li class="hero__tag">SILENCE</li>
+          <li class="hero__tag" aria-hidden="true">|</li>
+          <li class="hero__tag">RITUAL</li>
+        </ul>
+        <h1 class="hero__title">沈黙の深度。</h1>
+        <a class="hero__cta button button--outline" href="login.html">
+          MEMBERS LOGIN
+        </a>
+      </div>
+      
+    </header>
+
+    <nav class="site-nav" aria-label="ページ内ナビゲーション">
+      <ul class="site-nav__list container">
+        <li><a class="site-nav__link" href="#concept">Concept</a></li>
+        <li><a class="site-nav__link" href="#ritual">Ritual</a></li>
+        <li><a class="site-nav__link" href="#journey">Journey</a></li>
+        <li><a class="site-nav__link" href="#plans">Plans</a></li>
+        <li><a class="site-nav__link" href="#architecture">Architecture</a></li>
+        <li><a class="site-nav__link" href="#standard">Standard</a></li>
+        <li><a class="site-nav__link" href="#amenities">Amenities</a></li>
+        <li><a class="site-nav__link" href="#membership">Membership</a></li>
+        <li><a class="site-nav__link" href="#facility-map">Facility Map</a></li>
+        <li><a class="site-nav__link" href="#location">Area Map</a></li>
+      </ul>
+    </nav>
+
+    <main class="main" id="main">
+      <!-- 2. コンセプト -->
+      <section
+        class="concept section section--reveal"
+        id="concept"
+        aria-labelledby="concept-heading"
+      >
+        <div class="concept__inner container">
+          <h2 id="concept-heading" class="visually-hidden">コンセプト</h2>
+          <div class="concept__layout">
+            <div class="concept__main">
+              <p class="concept__kicker" lang="en">
+                Private retreat · Thermal atelier
+              </p>
+              <p class="concept__lead">
+                都会のノイズを遮断し、湖畔の静圧のなかで身体だけを預ける。<br />
+                ABYSS は、熱と水と空気を数値と手仕事の両方で整えた、1 日 1
+                組限定のプライベート・サーマルラボです。
+              </p>
+            </div>
+            <aside class="concept__aside" aria-label="施設概要">
+              <ul class="concept__meta">
+                <li class="concept__meta-item">
+                  <span class="concept__meta-label" lang="en">Capacity</span>
+                  <span class="concept__meta-value">1 party / day</span>
+                </li>
+                <li class="concept__meta-item">
+                  <span class="concept__meta-label" lang="en">Thermal</span>
+                  <span class="concept__meta-value"
+                    >薪サウナ · 湖水ライン · 外気浴</span
+                  >
+                </li>
+                <li class="concept__meta-item">
+                  <span class="concept__meta-label" lang="en">Control</span>
+                  <span class="concept__meta-value"
+                    >室内環境ログ · 精密チラー</span
+                  >
+                </li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ステートメント（フルブリード） -->
+      <section
+        class="statement section section--reveal"
+        id="statement"
+        aria-labelledby="statement-heading"
+      >
+        <div class="statement__frame">
+          <img
+            class="statement__image"
+            src="assets/bedroom-night.png"
+            alt="星空と湖を望む寝室で静かに佇む宿泊空間"
+            width="1024"
+            height="558"
+            loading="lazy"
+          />
+          <div class="statement__scrim" aria-hidden="true"></div>
+          <div class="statement__inner container">
+            <h2 id="statement-heading" class="visually-hidden">ステートメント</h2>
+            <p class="statement__en" lang="en">Stillness is not empty. It is full of answers.</p>
+            <p class="statement__ja">沈黙は、空っぽではない。答えで満ちている。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 儀式・マナー -->
+      <section
+        class="ritual section section--reveal"
+        id="ritual"
+        aria-labelledby="ritual-heading"
+      >
+        <div class="ritual__inner container">
+          <div class="ritual__grid">
+            <div class="ritual__copy">
+              <h2 id="ritual-heading" class="ritual__title">The Ritual</h2>
+              <p class="ritual__lead">
+                ロウリュの一秒から寝室の空気まで、すべてが「その日のあなた」に合わせて整えられます。薪の火の立ち上がり、石が受ける水量、蒸気の巡り方までを設計し、儀式は共有されず、委ねられるものとして提供します。
+              </p>
+              <ul class="ritual__list">
+                <li class="ritual__item">
+                  <span class="ritual__item-label" lang="en">Silence</span>
+                  <span class="ritual__item-text"
+                    >館内では声をひそめ、他組との接触はありません。</span
+                  >
+                </li>
+                <li class="ritual__item">
+                  <span class="ritual__item-label" lang="en">Disconnect</span>
+                  <span class="ritual__item-text"
+                    >公共域での撮影・通話はご遠慮ください。デジタルは寝室まで持ち込めますが、サウナ棟はアナログのみです。</span
+                  >
+                </li>
+                <li class="ritual__item">
+                  <span class="ritual__item-label" lang="en">One party</span>
+                  <span class="ritual__item-text"
+                    >1 日 1 組限定。湖と熱環境は、その日は完全にプライベートです。</span
+                  >
+                </li>
+                <li class="ritual__item">
+                  <span class="ritual__item-label" lang="en">Pace</span>
+                  <span class="ritual__item-text"
+                    >チェックイン前から熱室をプリコンディション。時計ではなく、身体の反応でリズムを選べる導線です。</span
+                  >
+                </li>
+                <li class="ritual__item">
+                  <span class="ritual__item-label" lang="en">Heat Design</span>
+                  <span class="ritual__item-text"
+                    >サウナストーブは二次燃焼の熱が安定する区間で運用。壁面温度と体感温度の差が出すぎないよう、熱の当たり方を穏やかに整えています。</span
+                  >
+                </li>
+                <li class="ritual__item">
+                  <span class="ritual__item-label" lang="en">Loyly Balance</span>
+                  <span class="ritual__item-text"
+                    >ロウリュは「一度に強く」ではなく、少量を重ねる設計。蒸気密度を保ちながら呼吸のしやすさを残し、長く深く入れる状態をつくります。</span
+                  >
+                </li>
+              </ul>
+            </div>
+            <figure class="ritual__figure">
+              <div class="ritual__media">
+                <img
+                  class="ritual__img"
+                  src="assets/ritual-loeyly.png"
+                  alt="サウナストーンへ水を注ぐ木製ひしゃくと、立ち上る蒸気のクローズアップ"
+                  width="1024"
+                  height="558"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption class="ritual__caption">
+                <span class="ritual__caption-en" lang="en">Löyly</span>
+                <span class="ritual__caption-ja"
+                  >蒸気の立ち上がり — 熱と水の境界</span
+                >
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- 体験スライド（The Journey） -->
+      <section
+        class="journey section section--reveal"
+        id="journey"
+        aria-labelledby="journey-heading"
+      >
+        <div class="journey__head container journey__head--split">
+          <h2 id="journey-heading" class="journey__title">The Journey</h2>
+          <p class="journey__subtitle" lang="en">朝から夜まで、ひとつの儀式</p>
+        </div>
+        <div class="journey__viewport">
+          <div class="journey__slides" role="list">
+            <article
+              class="journey__slide journey__slide--morning"
+              role="listitem"
+              aria-label="Morning"
+            >
+              <div class="journey__frame">
+                <div class="journey__media">
+                  <img
+                    class="journey__img journey__img--morning"
+                    src="assets/journey-morning.png"
+                    alt="朝霧の湖畔に佇むダークウッドのヴィラと静かな湖面"
+                    width="1024"
+                    height="558"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="journey__gradient" aria-hidden="true"></div>
+                <div class="journey__content">
+                  <p class="journey__label" lang="en">Morning</p>
+                  <h3 class="journey__slide-title">朝霧の建築</h3>
+                  <p class="journey__text">
+                    黒いヴィラのシルエットが、湖面に溶けるように立つ。
+                  </p>
+                </div>
+              </div>
+            </article>
+            <article
+              class="journey__slide journey__slide--midday"
+              role="listitem"
+              aria-label="Midday"
+            >
+              <div class="journey__frame">
+                <div class="journey__media">
+                  <img
+                    class="journey__img journey__img--midday"
+                    src="assets/journey-midday.png"
+                    alt="湖畔のデッキでくつろぐ人物と穏やかな昼の湖光"
+                    width="1024"
+                    height="558"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="journey__gradient" aria-hidden="true"></div>
+                <div class="journey__content">
+                  <p class="journey__label" lang="en">Midday</p>
+                  <h3 class="journey__slide-title">湖へのダイブ</h3>
+                  <p class="journey__text">
+                    ロウリュで立ち上げた蒸気のあと、湖水が身体を一気に締める。
+                  </p>
+                </div>
+              </div>
+            </article>
+            <article
+              class="journey__slide journey__slide--evening"
+              role="listitem"
+              aria-label="Evening"
+            >
+              <div class="journey__frame">
+                <div class="journey__media">
+                  <img
+                    class="journey__img journey__img--evening"
+                    src="assets/journey-evening.png"
+                    alt="夕焼けの湖面をカヌーで進むシルエットと森のライン"
+                    width="1024"
+                    height="558"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="journey__gradient" aria-hidden="true"></div>
+                <div class="journey__content">
+                  <p class="journey__label" lang="en">Evening</p>
+                  <h3 class="journey__slide-title">湖上瞑想</h3>
+                  <p class="journey__text">
+                    フローティング・デッキで、波の音だけを聴く。
+                  </p>
+                </div>
+              </div>
+            </article>
+            <article
+              class="journey__slide journey__slide--night"
+              role="listitem"
+              aria-label="Night"
+            >
+              <div class="journey__frame">
+                <div class="journey__media">
+                  <img
+                    class="journey__img journey__img--night"
+                    src="assets/journey-night.png"
+                    alt="星空と湖を映す大きな窓と暖炉の灯る夜のリビング"
+                    width="1024"
+                    height="558"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="journey__gradient" aria-hidden="true"></div>
+                <div class="journey__content">
+                  <p class="journey__label" lang="en">Night</p>
+                  <h3 class="journey__slide-title">深い宿泊</h3>
+                  <p class="journey__text">
+                    暖炉と星空。一日の終わりに、沈黙が深まる。
+                  </p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABYSS+ プラン（タイポナビ + 詳細） -->
+      <section
+        class="plans section section--reveal"
+        id="plans"
+        aria-labelledby="plans-heading"
+      >
+        <div class="plans__inner container">
+          <header class="plans__head">
+            <p class="plans__eyebrow" lang="en">ABYSS+ · Deep Sea Tiers</p>
+            <h2 id="plans-heading" class="plans__title">Plans</h2>
+            <p class="plans__lead">
+              文字を選ぶと深度が切り替わります。<span class="plans__hint" lang="en"
+                >S</span
+              >
+              の右上の
+              <span class="plans__hint" lang="en">+</span>
+              を押すと、不可視の階層が開きます。
+            </p>
+          </header>
+
+          <nav class="plans-type-nav" aria-label="ABYSS+ プラン選択">
+            <ul class="plans-type-nav__list">
+              <li class="plans-type-nav__item">
+                <button
+                  type="button"
+                  class="plans-type-nav__btn"
+                  data-plan-tab="A"
+                  aria-selected="true"
+                >
+                  A
+                </button>
+                <p class="plans-type-nav__caption">Awake</p>
+              </li>
+              <li class="plans-type-nav__item">
+                <button type="button" class="plans-type-nav__btn" data-plan-tab="B">
+                  B
+                </button>
+                <p class="plans-type-nav__caption">Blank</p>
+              </li>
+              <li class="plans-type-nav__item">
+                <button type="button" class="plans-type-nav__btn" data-plan-tab="Y">
+                  Y
+                </button>
+                <p class="plans-type-nav__caption">Yield</p>
+              </li>
+              <li class="plans-type-nav__item">
+                <button type="button" class="plans-type-nav__btn" data-plan-tab="S">
+                  S
+                </button>
+                <button
+                  type="button"
+                  class="plans-plus-reveal"
+                  id="plansPlusReveal"
+                  aria-label="Secret+ を表示"
+                >
+                  +
+                </button>
+                <p class="plans-type-nav__caption">Submerge</p>
+              </li>
+            </ul>
+          </nav>
+
+          <div
+            class="plans-panel-wrap"
+            id="plansPanelWrap"
+            aria-live="polite"
+          >
+            <article class="plans-panel is-active" data-plan-panel="A">
+              <h3 class="plans-panel__name">A：Awake（アウェイク）</h3>
+              <p class="plans-panel__sub">
+                日常を「空白」に戻し、感性をリセットする基底プラン。
+              </p>
+              <ul class="plans-meta">
+                <li class="plans-meta__line">
+                  <span class="plans-meta__label">［ 入会金 ］</span>
+                  <span class="plans-meta__value">100,000円</span>
+                </li>
+                <li class="plans-meta__line">
+                  <span class="plans-meta__label">［ 月会費 ］</span>
+                  <span class="plans-meta__value">50,000円</span>
+                </li>
+                <li class="plans-meta__line">
+                  <span class="plans-meta__label">［ 利用回数 ］</span>
+                  <span class="plans-meta__value">月1回（10:00 - 20:00）</span>
+                </li>
+              </ul>
+              <p class="plans-panel__desc">
+                ABYSS+の門を叩く者が最初に触れる、もっとも純粋な静寂体験。エントランスでデジタルデバイスを預けた瞬間から、あなたの「Awake（目覚め）」は始まります。ここでは、視覚的なノイズを徹底的に排除するため「インビジブル・センサー」を採用。壁内部に埋め込まれた高精度センサーが、薪ストーブの燃焼効率や酸素濃度をミリ秒単位で計測・自動計算し、常に最適な呼吸環境を裏側で維持し続けます。計器類に煩わされることなく、ただ熱と自分だけに集中する。本来の感覚を呼び覚ますための、ミニマルを極めた原点回帰の層です。
+              </p>
+            </article>
+
+            <article class="plans-panel" data-plan-panel="B">
+              <h3 class="plans-panel__name">B：Blank（ブランク）</h3>
+              <p class="plans-panel__sub">
+                自然と熱に身を「委ね」、深い休息を得るスタンダードプラン。
+              </p>
+              <ul class="plans-meta">
+                <li class="plans-meta__line">
+                  <span class="plans-meta__label">［ 入会金 ］</span>
+                  <span class="plans-meta__value">200,000円</span>
+                </li>
+                <li class="plans-meta__line">
+                  <span class="plans-meta__label">［ 月会費 ］</span>
+                  <span class="plans-meta__value">100,000円</span>
+                </li>
+                <li class="plans-meta__line">
+                  <span class="plans-meta__label">［ 利用回数 ］</span>
+                  <span class="plans-meta__value">月2回（10:00 - 20:00）</span>
+                </li>
+              </ul>
+              <p class="plans-panel__desc">
+                「Blank（空白）」は、環境をテクノロジーで制御し、思考を完全に停止させるためのステージです。湖に面した巨大な一枚ガラスには「スマート・ピクチャーウィンドウ」を搭載。指先一つで、透明な景色から一瞬にして漆黒の不透明へと切り替わり、外界からの視線を完全にシャットアウトします。さらに、空間を満たすのは「サーフェス・サウンド」。焼杉の壁そのものを振動ユニットとして活用するスピーカーレス・システムにより、音が「鳴る」のではなく、空間全体からアンビエントな響きが「降り注ぐ」体験を提供。視覚と聴覚をハックし、脳内に心地よい余白を作り出します。
+              </p>
+            </article>
+
+            <article class="plans-panel" data-plan-panel="Y">
+              <h3 class="plans-panel__name">Y：Yield（イールド）</h3>
+              <p class="plans-panel__sub">
+                意識を深く「沈め」、時の流れを忘れるプレミアムプラン。
+              </p>
+              <ul class="plans-meta">
+                <li class="plans-meta__line">
+                  <span class="plans-meta__label">［ 入会金 ］</span>
+                  <span class="plans-meta__value">400,000円</span>
+                </li>
+                <li class="plans-meta__line">
+                  <span class="plans-meta__label">［ 月会費 ］</span>
+                  <span class="plans-meta__value">200,000円</span>
+                </li>
+                <li class="plans-meta__line">
+                  <span class="plans-meta__label">［ 利用回数 ］</span>
+                  <span class="plans-meta__value"
+                    >月4回（日帰り3回 ＋ 1泊2日の宿泊1回）</span
+                  >
+                </li>
+              </ul>
+              <p class="plans-panel__desc">
+                宿泊を伴う滞在が可能になる「Yield（イールド）」では、空間の全てを自らの意思で支配する「完全な空間掌握」が解禁されます。サウナ室の壁面と完全にフラットに一体化した「巨大なタッチインターフェース」は、まるで最新鋭のEVを操作するような直感的なUIを提供。温度・湿度を1%単位で微調整し、照明の彩度や水風呂のチラー温度まで、環境の全てを掌握できます。また「プログラマブル・ロウリュ」により、アロマ水の投入タイミングや量をアルゴリズムとして構築可能。テクノロジーを使いこなし、自然と科学の調和に身を委ねる極上の休息がここにあります。
+              </p>
+            </article>
+
+            <article class="plans-panel" data-plan-panel="S">
+              <h3 class="plans-panel__name">S：Submerge（サブマージ）</h3>
+              <p class="plans-panel__sub">
+                「絶対的」な孤独と、無限の自由を享受する最上位プラン。
+              </p>
+              <ul class="plans-meta">
+                <li class="plans-meta__line">
+                  <span class="plans-meta__label">［ 入会金 ］</span>
+                  <span class="plans-meta__value">1,000,000円</span>
+                </li>
+                <li class="plans-meta__line">
+                  <span class="plans-meta__label">［ 月会費 ］</span>
+                  <span class="plans-meta__value">450,000円</span>
+                </li>
+                <li class="plans-meta__line">
+                  <span class="plans-meta__label">［ 利用回数 ］</span>
+                  <span class="plans-meta__value"
+                    >無制限（全ヴィラの最優先予約権・宿泊制限なし）</span
+                  >
+                </li>
+              </ul>
+              <p class="plans-panel__desc">
+                「Submerge（沈没）」は、もはや操作することすら不要になる、生体連動の絶対領域です。「AI "ABYSS"」があなたの防水スマートリングと常に同期し、心拍数、体表温度、ストレスレベルをリアルタイムで解析。その瞬間の体調に合わせた「完璧なととのいアルゴリズム」をAIが自動生成します。サウナの温度推移からロウリュのオート実行、さらには湖から上がった後の最適な外気浴スポットへ誘うライティングまで、全てがあなたのバイオリズムに追従。テクノロジーが黒子となり、究極のパーソナライズが実現する「絶対的」な自由が約束されています。
+              </p>
+            </article>
+
+            <article class="plans-panel" data-plan-panel="SPLUS">
+              <h3 class="plans-panel__name">S+：Secret+</h3>
+              <p class="plans-panel__sub">
+                AIの制御を超え、人間の意識そのものを深海へ沈める完全招待制の不可視領域。
+              </p>
+              <ul class="plans-meta">
+                <li class="plans-meta__line">
+                  <span class="plans-meta__label">［ 入会金 ］</span>
+                  <span class="plans-meta__value">──</span>
+                </li>
+                <li class="plans-meta__line">
+                  <span class="plans-meta__label">［ 月会費 ］</span>
+                  <span class="plans-meta__value">──</span>
+                </li>
+                <li class="plans-meta__line">
+                  <span class="plans-meta__label">［ 利用回数 ］</span>
+                  <span class="plans-meta__value"
+                    >INVITATION ONLY（完全招待制）</span
+                  >
+                </li>
+              </ul>
+              <p class="plans-panel__desc">
+                選ばれし者のみが到達できる「The True ABYSS」。ここは、湖の「水面下」に密かに建造された世界初の「Submerged Pod（完全潜水型サウナ）」が存在する聖域です。水中の静寂と微かな光だけが支配する空間で、脳波（EEG）を直接モニタリングする「Neural Sync」が起動。AIが脳波と共鳴する特殊な低周波音と照明のフリッカーを生成し、意識を強制的に深い瞑想状態（シータ波）へと誘導します。体験の終着点は、漆黒のアイソレーションタンク。無重力・無音・無光の「Sensory Deprivation（感覚遮断）」により、自己と世界の境界線すら消失し、真の深淵へと没入します。
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 建築・設備 -->
+      <section
+        class="architecture section section--reveal"
+        id="architecture"
+        aria-labelledby="architecture-heading"
+      >
+        <div class="architecture__inner container">
+          <header class="architecture__head">
+            <h2 id="architecture-heading" class="architecture__title">
+              The Architecture
+            </h2>
+            <p class="architecture__lead">
+              北欧の比例と、最新の燃焼・換気設計。外壁は焼杉、開口は湖を一枚の光学ガラスとして切り取ります。
+            </p>
+          </header>
+          <div class="architecture__grid">
+            <figure class="architecture__figure architecture__figure--large">
+              <div class="architecture__media">
+                <img
+                  src="assets/arch-charred.png"
+                  alt="霧に包まれた湖畔の焼杉仕上げのミニマルな建築"
+                  width="1024"
+                  height="558"
+                  loading="lazy"
+                />
+                <figcaption class="architecture__caption">
+                  焼杉の壁 — 時間と炎が刻む表情
+                </figcaption>
+              </div>
+            </figure>
+            <figure class="architecture__figure architecture__figure--narrow">
+              <div class="architecture__media">
+                <img
+                  src="assets/arch-sauna-stove.png"
+                  alt="薪が灯るサウナストーブと窓越しの湖の景色"
+                  width="1024"
+                  height="558"
+                  loading="lazy"
+                />
+                <figcaption class="architecture__caption">
+                  薪ストーブ — 聴覚に届くリズム
+                </figcaption>
+              </div>
+            </figure>
+            <figure class="architecture__figure architecture__figure--wide">
+              <div class="architecture__media">
+                <img
+                  src="assets/arch-night-window.png"
+                  alt="夜のキャビンから星空と湖面を切り取るガラス面"
+                  width="1024"
+                  height="558"
+                  loading="lazy"
+                />
+                <figcaption class="architecture__caption">
+                  窓 — 湖と森を切り取る額縁
+                </figcaption>
+              </div>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- 技術基準・機器 -->
+      <section
+        class="standard section section--reveal"
+        id="standard"
+        aria-labelledby="standard-heading"
+      >
+        <div class="standard__inner container">
+          <div class="standard__layout">
+            <header class="standard__head">
+              <p class="standard__eyebrow" lang="en">Engineering calm</p>
+              <h2 id="standard-heading" class="standard__title">The Standard</h2>
+              <p class="standard__lead">
+                見えないところまで、リトリートの格を決める。ABYSS
+                は商用グレードの熱源・水処理・空気品質を、住宅の静けさに翻訳しています。
+              </p>
+            </header>
+            <ul class="standard__list">
+              <li class="standard__item">
+                <span class="standard__name" lang="en">Combustion</span>
+                <span class="standard__desc"
+                  >最新世代の薪ストーブと二次燃焼制御。遠隔監視と安全インターロックで、常に設計値の熱量を維持します。</span
+                >
+              </li>
+              <li class="standard__item">
+                <span class="standard__name" lang="en">Stone bed</span>
+                <span class="standard__desc"
+                  >厳選オリビン岩とセラミック分散板で、ロウリュ時の蒸気分布を均一化。ひしゃくは現地の硬木を一本ずつ削り出しています。</span
+                >
+              </li>
+              <li class="standard__item">
+                <span class="standard__name" lang="en">Hydraulics</span>
+                <span class="standard__desc"
+                  >湖水は二次熱交換ラインと精密チラーで衛生的に循環。水風呂は ±0.3°C 級の温度管理を目標に設計されています。</span
+                >
+              </li>
+              <li class="standard__item">
+                <span class="standard__name" lang="en">Atmosphere</span>
+                <span class="standard__desc"
+                  >サウナ室の温湿度・CO₂・露点を常時ロギング。寝室は HEPA
+                  級フィルタと静音 HRV で、眠りの前後を一定の空気質に保ちます。</span
+                >
+              </li>
+              <li class="standard__item">
+                <span class="standard__name" lang="en">Power</span>
+                <span class="standard__desc"
+                  >自家発電と蓄電池によるピークシフト。停電時も熱環境と最低限の照明を確保するバックアップ回路を備えています。</span
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 施設マップ -->
+      <section
+        class="facility-map section section--reveal"
+        id="facility-map"
+        aria-labelledby="facility-map-heading"
+      >
+        <div class="facility-map__inner container">
+          <div class="facility-map__copy">
+            <h2 id="facility-map-heading" class="facility-map__title">
+              Facility Map
+            </h2>
+            <p class="facility-map__text">
+              エントランス、ラウンジ、熱室、水風呂、湖上デッキを一筆書きのようにつなぐ導線です。
+              滞在中に身体の温冷サイクルを迷わず作れるよう、移動距離と視線の抜けを最適化しています。
+            </p>
+          </div>
+          <figure class="facility-map__figure">
+            <img
+              class="facility-map__image"
+              src="assets/map-facility.png"
+              alt="ABYSS施設内の導線とサウナ・ラウンジ・湖アクセスを示すマップ"
+              width="1024"
+              height="558"
+              loading="lazy"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <!-- 立地・アクセス -->
+      <section
+        class="location section section--reveal"
+        id="location"
+        aria-labelledby="location-heading"
+      >
+        <div class="location__inner container">
+          <div class="location__copy">
+            <h2 id="location-heading" class="location__title">Location</h2>
+            <p class="location__text">
+              深い針葉樹林と、凪いだ湖面。最寄りの都市から車で約 2
+              時間、最後の一本道を越えた先にあります。到着後は電動シャトルが私道のみを走行します。
+            </p>
+            <address class="location__address">
+              〒000-0000 架空県 深層郡 湖畔町 0-0-0<br />
+              ABYSS Sauna Retreat
+            </address>
+          </div>
+          <div class="location__map-wrap">
+            <img
+              class="location__map"
+              src="assets/map-area.png"
+              alt="ABYSS周辺の湖畔とアプローチルートを示すエリアマップ"
+              width="1024"
+              height="558"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- 設備・体験 -->
+      <section
+        class="amenities section section--reveal"
+        id="amenities"
+        aria-labelledby="amenities-heading"
+      >
+        <div class="amenities__intro container">
+          <h2 id="amenities-heading" class="amenities__title">Amenities</h2>
+          <p class="amenities__lead">
+            サウナ棟と宿泊棟を分離したダブルコア構成。熱と眠りの両方で、最新設備と手仕事の境界線をなめらかに接続しています。
+          </p>
+          <ul class="amenities__list">
+            <li class="amenities__item">
+              フィンランド式薪サウナ（可変換気 · セルフロウリュ · ベンチ温熱）
+            </li>
+            <li class="amenities__item">
+              湖水ライン＋非接触チラー水風呂 · ミスト外気浴デッキ
+            </li>
+            <li class="amenities__item">
+              フローティング・プラットフォーム · 夜のテイスティング台所（ソマリエ常駐はオプション）
+            </li>
+            <li class="amenities__item">
+              マスタースイート 1室 · リビング暖炉 · 低温調理対応フルキッチン
+            </li>
+            <li class="amenities__item">
+              サウナ棟オーディオはアナログのみ（真空管プリ · 寝所は静寂モード）
+            </li>
+          </ul>
+        </div>
+        <div class="amenities__visual">
+          <img
+            class="amenities__image"
+            src="assets/washroom-dark.png"
+            alt="湖を望む静かな洗面・更衣スペース"
+            width="1024"
+            height="558"
+            loading="lazy"
+          />
+          <div class="amenities__scrim"></div>
+        </div>
+      </section>
+
+      <!-- 5. 会員・予約 -->
+      <section
+        class="membership section section--reveal"
+        id="membership"
+        aria-labelledby="membership-heading"
+      >
+        <div class="membership__inner container">
+          <h2 id="membership-heading" class="membership__title">Membership</h2>
+          <p class="membership__text">
+            年間定員を設けた完全会員制。ご紹介と審査のうえで、1 日 1
+            組のみご利用いただけます。熱環境のプリセットや滞在ログは、会員専用ポータルからご確認いただけます。
+          </p>
+          <div class="membership__actions">
+            <a class="button button--ghost" href="#">VIEW MEMBERSHIP BENEFITS</a>
+            <a class="button button--gold" href="login.html">LOGIN TO RESERVE</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 6. フッター -->
+    <footer class="site-footer" role="contentinfo">
+      <div class="site-footer__inner container">
+        <p class="site-footer__logo" lang="en">ABYSS</p>
+        <p class="site-footer__note">
+          <a class="site-footer__link" href="#location">Access &amp; map</a>
+        </p>
+        <address class="site-footer__address">
+          <a class="site-footer__address-link" href="#location"
+            >〒000-0000 架空県 深層郡 湖畔町</a
+          >
+        </address>
+        <ul class="site-footer__social" aria-label="ソーシャルメディア">
+          <li>
+            <a class="site-footer__social-link" href="#" rel="noopener noreferrer"
+              >Instagram</a
+            >
+          </li>
+          <li>
+            <a class="site-footer__social-link" href="#" rel="noopener noreferrer"
+              >X</a
+            >
+          </li>
+        </ul>
+        <p class="site-footer__copy">
+          <small>&copy; ABYSS Sauna Retreat. All rights reserved.</small>
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        document.body.classList.add("js-motion-enabled");
+
+        const planTabs = document.querySelectorAll("[data-plan-tab]");
+        const planPanels = document.querySelectorAll("[data-plan-panel]");
+        const panelWrap = document.getElementById("plansPanelWrap");
+        const plusBtn = document.getElementById("plansPlusReveal");
+        const plansSection = document.getElementById("plans");
+        const motionTargets = document.querySelectorAll(".section, .site-nav, .site-footer");
+
+        if ("IntersectionObserver" in window) {
+          const observer = new IntersectionObserver(
+            (entries, obs) => {
+              entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add("is-visible");
+                obs.unobserve(entry.target);
+              });
+            },
+            {
+              threshold: 0.16,
+              rootMargin: "0px 0px -12% 0px",
+            }
+          );
+          motionTargets.forEach((node) => observer.observe(node));
+        } else {
+          motionTargets.forEach((node) => node.classList.add("is-visible"));
+        }
+
+        function setPlan(id) {
+          planTabs.forEach((btn) => {
+            btn.setAttribute(
+              "aria-selected",
+              String(btn.getAttribute("data-plan-tab") === id)
+            );
+          });
+          planPanels.forEach((panel) => {
+            panel.classList.toggle(
+              "is-active",
+              panel.getAttribute("data-plan-panel") === id
+            );
+          });
+        }
+
+        planTabs.forEach((btn) =>
+          btn.addEventListener("click", () =>
+            setPlan(btn.getAttribute("data-plan-tab"))
+          )
+        );
+
+        let holdTimer = null;
+        function revealSecret() {
+          if (!panelWrap) return;
+          panelWrap.classList.add("plans-panel-wrap--deep");
+          setPlan("SPLUS");
+          window.setTimeout(() => {
+            panelWrap.classList.remove("plans-panel-wrap--deep");
+          }, 1400);
+        }
+
+        if (plusBtn) {
+          plusBtn.addEventListener("click", revealSecret);
+          plusBtn.addEventListener("mousedown", () => {
+            holdTimer = window.setTimeout(revealSecret, 650);
+          });
+          plusBtn.addEventListener("touchstart", () => {
+            holdTimer = window.setTimeout(revealSecret, 650);
+          });
+          ["mouseup", "mouseleave", "touchend", "touchcancel"].forEach((ev) => {
+            plusBtn.addEventListener(ev, () => window.clearTimeout(holdTimer));
+          });
+        }
+
+        if (plansSection) {
+          plansSection.addEventListener("mousemove", (e) => {
+            const r = plansSection.getBoundingClientRect();
+            const x = ((e.clientX - r.left) / r.width) * 100;
+            const y = ((e.clientY - r.top) / r.height) * 100;
+            plansSection.style.setProperty("--plans-mx", x + "%");
+            plansSection.style.setProperty("--plans-my", y + "%");
+          });
+        }
+
+      })();
+    </script>
+  </body>
+</html>

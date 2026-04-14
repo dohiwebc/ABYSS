@@ -1,0 +1,3078 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="ABYSS+ 会員コンソール（デモ）" />
+    <title>ABYSS+ | 会員マイページ（デモ）</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@400;500;600&family=Space+Grotesk:wght@400;500&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+  </head>
+  <body class="dash-page mypage" id="mypageRoot">
+    <div class="dash-bg-grid" aria-hidden="true"></div>
+    <div
+      class="void-crash-overlay"
+      id="voidCrashOverlay"
+      aria-hidden="true"
+      role="presentation"
+    ></div>
+
+    <div
+      class="remote-config-toast"
+      id="remoteConfigToast"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+      hidden
+    >
+      CONFIGURATION UPDATED ON REMOTE SERVER
+    </div>
+
+    <div
+      class="reboot-overlay"
+      id="rebootOverlay"
+      aria-hidden="true"
+      role="presentation"
+    >
+      <p class="reboot-overlay__label">システム再構成中…</p>
+      <div class="reboot-overlay__stream" id="rebootStream"></div>
+    </div>
+
+    <div
+      class="biometric-entry-overlay"
+      id="biometricEntryOverlay"
+      aria-hidden="true"
+      role="status"
+    >
+      <div class="biometric-entry-overlay__scan" aria-hidden="true"></div>
+      <p class="biometric-entry-overlay__text" id="biometricEntryText"></p>
+    </div>
+
+    <div class="status-bar" data-min-tier="A" role="status" aria-live="polite">
+      <span class="status-bar__item status-bar__hr-item"
+        >心拍 <strong id="statusHr">72</strong> bpm</span
+      >
+      <span
+        class="status-bar__item status-bar__neural-slot"
+        aria-label="ニューラル同期波形（デモ）"
+      >
+        <canvas
+          id="statusNeuralCanvas"
+          class="status-bar__neural-canvas"
+          width="200"
+          height="36"
+        ></canvas>
+        <span class="status-bar__neural-caption">NEURAL SYNC</span>
+      </span>
+      <span class="status-bar__sep" aria-hidden="true">|</span>
+      <span class="status-bar__item"
+        >体温 <strong id="statusTemp">36.6</strong>°C</span
+      >
+      <span class="status-bar__sep status-bar__sep--o2" aria-hidden="true" data-min-tier="B"
+        >|</span
+      >
+      <span class="status-bar__item" data-min-tier="B"
+        >ヴィラ内酸素 <strong id="statusO2">21.0</strong>％</span
+      >
+    </div>
+
+    <header class="mypage-header">
+      <span class="mypage-header__brand">ABYSS+ 会員コンソール</span>
+      <div class="mypage-header__meta">
+        <div class="mypage-plan-select">
+          <label for="planSelect">プラン</label>
+          <select id="planSelect" aria-label="プランを切り替え">
+            <option value="A">A — アウェイク</option>
+            <option value="B">B — ブランク</option>
+            <option value="Y">Y — イールド</option>
+            <option value="S">S — サブマージ</option>
+            <option value="SPLUS">S+ — シークレット+</option>
+          </select>
+        </div>
+        <span
+          class="mypage-header__brand"
+          id="planBadge"
+          style="font-size: 0.62rem; color: var(--dash-muted)"
+          >現在の階層 —</span
+        >
+        <span
+          class="membership-capacity"
+          id="membershipCapacity"
+          data-min-tier="A"
+          aria-live="polite"
+          >ACTIVE MEMBERS: 18/20</span
+        >
+        <a class="mypage-header__link" href="login.html">ログインし直す</a>
+        <a class="mypage-header__link" href="index.html">サイトへ</a>
+      </div>
+    </header>
+
+    <main class="mypage-main">
+      <div class="mypage-grid">
+        <!-- Identity / プロフィール -->
+        <section
+          class="dash-panel identity-card dash-panel--full layout-slot-1"
+          id="identityCard"
+          data-min-tier="A"
+        >
+          <span class="dash-panel__corner dash-panel__corner--tl"></span>
+          <span class="dash-panel__corner dash-panel__corner--tr"></span>
+          <span class="dash-panel__corner dash-panel__corner--bl"></span>
+          <span class="dash-panel__corner dash-panel__corner--br"></span>
+          <h2 class="dash-panel__title">Identity Card</h2>
+          <div class="identity-card__layout">
+            <div
+              class="identity-card__avatar-wrap"
+              id="identityAvatarWrap"
+              aria-label="プロフィール画像（デモ）"
+            >
+              <div class="identity-card__avatar" id="identityAvatar"></div>
+              <span class="identity-card__warn" id="identityAvatarWarn" aria-hidden="true"
+                >DO NOT OBSERVE THE ABYSS</span
+              >
+            </div>
+            <div class="identity-card__meta">
+              <p class="identity-card__name" id="profileDisplayName">—</p>
+              <p class="identity-card__id">
+                <span class="identity-card__id-label">会員ID</span>
+                <span id="profileMemberId">—</span>
+              </p>
+              <p class="identity-card__plan" id="profilePlanLine">—</p>
+              <p class="identity-card__job" id="profileJob">—</p>
+              <p class="identity-card__tagline" id="profileTagline">—</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="dash-panel bio-terminal dash-panel--full layout-slot-2" data-min-tier="A">
+          <span class="dash-panel__corner dash-panel__corner--tl"></span>
+          <span class="dash-panel__corner dash-panel__corner--tr"></span>
+          <span class="dash-panel__corner dash-panel__corner--bl"></span>
+          <span class="dash-panel__corner dash-panel__corner--br"></span>
+          <h2 class="dash-panel__title">Biometric Profile</h2>
+          <p class="bio-terminal__hint" id="bioTerminalHint"></p>
+          <div class="bio-terminal__grid" id="bioTerminalGrid">
+            <div class="bio-cell" data-bio-key="blood">
+              <span class="bio-cell__label">血液型（成分詳細）</span>
+              <span class="bio-cell__value" id="bioBlood">—</span>
+            </div>
+            <div class="bio-cell" data-bio-key="hr">
+              <span class="bio-cell__label">平常時心拍数</span>
+              <span class="bio-cell__value" id="bioRestHr">—</span>
+            </div>
+            <div class="bio-cell" data-bio-key="heat">
+              <span class="bio-cell__label">耐熱指数</span>
+              <span class="bio-cell__value" id="bioHeat">—</span>
+            </div>
+            <div class="bio-cell" data-bio-key="cold">
+              <span class="bio-cell__label">冷水回復速度</span>
+              <span class="bio-cell__value" id="bioCold">—</span>
+            </div>
+          </div>
+          <div class="bio-neural-sync" id="bioNeuralSyncBlock" hidden>
+            <span class="bio-neural-sync__label">NEURAL SYNC · LIVE</span>
+            <canvas id="bioNeuralSyncCanvas" width="320" height="48" aria-hidden="true"></canvas>
+          </div>
+        </section>
+
+        <section class="dash-panel mental-archive dash-panel--full layout-slot-3" data-min-tier="A">
+          <span class="dash-panel__corner dash-panel__corner--tl"></span>
+          <span class="dash-panel__corner dash-panel__corner--tr"></span>
+          <span class="dash-panel__corner dash-panel__corner--bl"></span>
+          <span class="dash-panel__corner dash-panel__corner--br"></span>
+          <h2 class="dash-panel__title">Mental Archive</h2>
+          <p class="mental-archive__state" id="mentalArchiveState">—</p>
+          <div class="mental-archive__canvas-wrap">
+            <canvas
+              id="mentalArchiveCanvas"
+              width="480"
+              height="80"
+              aria-label="脳波パターン（デモ）"
+            ></canvas>
+          </div>
+        </section>
+
+        <section class="dash-panel prefs-panel dash-panel--full layout-slot-4" data-min-tier="A">
+          <span class="dash-panel__corner dash-panel__corner--tl"></span>
+          <span class="dash-panel__corner dash-panel__corner--tr"></span>
+          <span class="dash-panel__corner dash-panel__corner--bl"></span>
+          <span class="dash-panel__corner dash-panel__corner--br"></span>
+          <h2 class="dash-panel__title">Preferences</h2>
+          <ul class="prefs-list" id="prefsList">
+            <li class="prefs-list__item">
+              <span class="prefs-list__k">食事制限（Dietary）</span>
+              <span class="prefs-list__v" id="prefDietary">—</span>
+            </li>
+            <li class="prefs-list__item">
+              <span class="prefs-list__k">お気に入り温度</span>
+              <span class="prefs-list__v" id="prefTemp">—</span>
+            </li>
+          </ul>
+          <div class="prefs-butler-relay" id="prefsButlerRelay" data-min-tier="S">
+            <span class="prefs-butler-relay__label">Butler Relay（直通）</span>
+            <span class="prefs-butler-relay__line">緊急連絡：<strong>+81-0-VOID-7625</strong></span>
+            <span class="prefs-butler-relay__note">S / S+ · 暗号化ボイスルート（デモ）</span>
+          </div>
+        </section>
+
+        <!-- DEVICE & AI SYNC -->
+        <section
+          class="dash-panel device-ai-sync layout-slot-5"
+          id="deviceAiSyncSection"
+          data-min-tier="A"
+          aria-labelledby="deviceAiSyncHeading"
+        >
+          <span class="dash-panel__corner dash-panel__corner--tl"></span>
+          <span class="dash-panel__corner dash-panel__corner--tr"></span>
+          <span class="dash-panel__corner dash-panel__corner--bl"></span>
+          <span class="dash-panel__corner dash-panel__corner--br"></span>
+          <header class="device-ai-sync__header">
+            <div class="device-ai-sync__title-row">
+              <h2 class="device-ai-sync__title" id="deviceAiSyncHeading">
+                <span class="device-ai-sync__title-ja">デバイス連携＆AI解析</span>
+                <span class="device-ai-sync__title-en device-mono">DEVICE &amp; AI SYNC</span>
+              </h2>
+            </div>
+            <p class="device-ai-sync__subtitle">
+              チタン級ハードウェアと解析コアの同期状態（デモ表示 · 実機未接続）
+            </p>
+          </header>
+
+          <div class="device-ai-sync__devices">
+            <!-- ABYSS Ring -->
+            <div class="device-column device-column--ring">
+              <div class="device-card">
+                <div class="device-column__head">
+                  <div
+                    class="device-glyph device-glyph--ring"
+                    aria-hidden="true"
+                    data-live-glow="ring"
+                  ></div>
+                  <div class="device-column__head-text">
+                    <span class="device-ai-sync__label-en">ABYSS RING</span>
+                    <span class="device-ai-sync__label-ja">生体観測リング</span>
+                  </div>
+                </div>
+                <p class="device-status device-status--gold">
+                <span class="device-status__dot" aria-hidden="true"></span>
+                <span class="device-status__text">
+                  <span class="device-status__mono">ABYSS RING: CONNECTED</span>
+                  <span class="device-status__ja">接続中 · リング応答あり</span>
+                </span>
+              </p>
+              <div class="device-live-bio">
+                <p class="device-live-bio__title">
+                  <span class="device-live-bio__title-ja">ライブ生体計測</span>
+                  <span class="device-live-bio__title-en device-mono">Live Biometrics</span>
+                </p>
+                <ul class="device-live-bio__list">
+                  <li>
+                    <span class="device-live-bio__k">脈拍 <span class="device-k-en">Pulse</span></span>
+                    <span class="device-live-bio__v device-mono" id="deviceRingPulse">62.0 bpm</span>
+                  </li>
+                  <li>
+                    <span class="device-live-bio__k"
+                      >深部体温 <span class="device-k-en">Core Temp</span></span
+                    >
+                    <span class="device-live-bio__v device-mono" id="deviceRingCoreTemp">37.20 °C</span>
+                  </li>
+                  <li>
+                    <span class="device-live-bio__k"
+                      >血中酸素 <span class="device-k-en">SpO₂</span></span
+                    >
+                    <span class="device-live-bio__v device-mono" id="deviceRingSpo2">99.0 %</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="device-ring-neural" data-min-tier="SPLUS">
+                <p class="device-ring-neural__label">
+                  <span class="device-mono">NEURAL SYNC · S+ ONLY</span>
+                  <span class="device-ring-neural__label-ja">脳波同期（S+専用）</span>
+                </p>
+                <p class="device-ring-neural__trend device-mono" id="deviceRingNeuralTrend">Deep Theta</p>
+                <div class="device-ring-neural__chart">
+                  <canvas
+                    id="deviceRingNeuralCanvas"
+                    width="280"
+                    height="72"
+                    aria-label="脳波幾何学チャート（デモ）"
+                  ></canvas>
+                </div>
+              </div>
+              <p class="device-line">
+                <span class="device-mono"
+                  >Haptic Guide: <strong>ACTIVE</strong> — Cold Plunge 方位を触覚表示</span
+                >
+                <span class="device-line__ja"
+                  >触覚ナビ：稼働中（視覚遮断時も冷水方向を誘導 · デモ）</span
+                >
+              </p>
+              <div class="device-security">
+                <div class="device-security__id-block">
+                  <span class="device-security__id-en device-mono"
+                    >Identity Key: <span class="device-security__ok">READY</span> (Encrypted)</span
+                  >
+                  <span class="device-security__id-ja">本人確認鍵：準備完了（暗号化済み）</span>
+                </div>
+                <div class="device-security__sos-block">
+                  <div class="device-security__sos-row">
+                    <span class="device-security__sos-label device-mono">Emergency SOS</span>
+                    <span class="device-security__sos-label-ja">緊急通報</span>
+                    <button type="button" class="device-sos-btn" id="deviceSosBtn">
+                      <span class="device-sos-btn__en">STANDBY</span>
+                      <span class="device-sos-btn__sep" aria-hidden="true">·</span>
+                      <span class="device-sos-btn__ja">待機</span>
+                    </button>
+                  </div>
+                  <p class="device-security__sos-note">現在は待機中です（押下でテスト送信 · デモ）</p>
+                </div>
+              </div>
+              </div>
+            </div>
+
+            <!-- Data flow -->
+            <div class="device-ai-sync__flow" aria-hidden="true">
+              <svg
+                class="device-flow-svg"
+                viewBox="0 0 200 48"
+                preserveAspectRatio="xMidYMid meet"
+                focusable="false"
+              >
+                <defs>
+                  <linearGradient id="deviceFlowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="rgba(197,160,89,0)" />
+                    <stop offset="45%" stop-color="rgba(197,160,89,0.85)" />
+                    <stop offset="100%" stop-color="rgba(197,160,89,0.15)" />
+                  </linearGradient>
+                </defs>
+                <path
+                  class="device-flow-svg__track"
+                  d="M 4 24 L 196 24"
+                  fill="none"
+                  stroke="rgba(197,160,89,0.2)"
+                  stroke-width="1"
+                />
+                <path
+                  class="device-flow-svg__pulse"
+                  id="deviceFlowPulsePath"
+                  d="M 4 24 L 196 24"
+                  fill="none"
+                  stroke="url(#deviceFlowGrad)"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-dasharray="40 160"
+                />
+              </svg>
+              <span class="device-flow-caption"
+                ><span class="device-mono">BIO → CORE / PARSE</span
+                ><span class="device-flow-caption__ja">生体データをコアで解析中</span></span
+              >
+            </div>
+
+            <!-- The Core Terminal -->
+            <div class="device-column device-column--core">
+              <div class="device-card">
+                <div class="device-column__head">
+                <div
+                  class="device-glyph device-glyph--core"
+                  aria-hidden="true"
+                  data-live-glow="core"
+                ></div>
+                <div class="device-column__head-text">
+                  <span class="device-ai-sync__label-en">THE CORE TERMINAL</span>
+                  <span class="device-ai-sync__label-ja">環境マスター端末</span>
+                </div>
+              </div>
+              <p class="device-status device-status--cyan">
+                <span class="device-status__dot device-status__dot--cyan" aria-hidden="true"></span>
+                <span class="device-status__text">
+                  <span class="device-status__mono">THE CORE TERMINAL: ONLINE</span>
+                  <span class="device-status__ja">コア端末：オンライン</span>
+                </span>
+              </p>
+              <p class="device-core-env">
+                <span class="device-mono"
+                  >防熱・防水 · TEMP: <strong>OK</strong> / WATER: <strong>SEALED</strong></span
+                >
+                <span class="device-core-env__ja">耐熱・防水ステータス正常 / 水密シール維持</span>
+              </p>
+              <div class="device-detox">
+                <p class="device-detox__title">外界遮断（Digital Detox）</p>
+                <p class="device-blocked-line">
+                  <span class="device-mono"
+                    >Blocked Notifications: <strong id="deviceBlockedCount">42</strong></span
+                  >
+                  <span class="device-detox__subja"
+                    >遮断した通知の件数（外界からの連絡をブロックしたカウンタ · デモ）</span
+                  >
+                </p>
+                <div class="device-silent-row">
+                  <span class="device-mono"
+                    >Silent Mode: <span class="device-silent-label-ja">サイレント</span></span
+                  >
+                  <button
+                    type="button"
+                    class="device-silent-toggle"
+                    id="deviceSilentToggle"
+                    aria-pressed="false"
+                    aria-label="サイレントモード"
+                  >
+                    <span class="device-silent-toggle__ui"></span>
+                    <span class="device-silent-toggle__text device-mono">OFF / オフ</span>
+                  </button>
+                </div>
+                <div class="device-detox-icons" id="deviceDetoxIcons" aria-hidden="true">
+                  <span class="device-detox-icon">X</span>
+                  <span class="device-detox-icon">IG</span>
+                  <span class="device-detox-icon">in</span>
+                  <span class="device-detox-icon">▶</span>
+                </div>
+              </div>
+              <div class="device-env-block">
+                <p class="device-env-block__title">
+                  <span class="device-env-block__title-ja">環境指令</span>
+                  <span class="device-env-block__title-en device-mono">Environment Command</span>
+                </p>
+                <div class="device-env-locked device-mono" id="deviceEnvLocked" hidden>
+                  <strong>LOCKED / ロック中</strong> — プランS以上でヴィラの制御ノードへ指令を送信できます。
+                </div>
+                <div class="device-env-controls" id="deviceEnvControls" hidden>
+                  <label class="device-cmd device-cmd--slider">
+                    <span class="device-cmd__label">
+                      <span class="device-cmd__label-en device-mono">LÖYLY INTENSITY</span>
+                      <span class="device-cmd__label-ja">ロウリュ強度</span>
+                    </span>
+                    <input
+                      type="range"
+                      id="deviceLoylyRange"
+                      min="0"
+                      max="100"
+                      value="38"
+                      aria-valuetext="38%"
+                    />
+                    <span class="device-cmd__readout device-mono" id="deviceLoylyReadout">38%</span>
+                  </label>
+                  <div class="device-cmd device-cmd--chiller">
+                    <span class="device-cmd__label">
+                      <span class="device-cmd__label-en device-mono">CHILLER POWER</span>
+                      <span class="device-cmd__label-ja">チラー出力</span>
+                    </span>
+                    <div class="device-chiller-btns" role="group" aria-label="チラー出力">
+                      <button type="button" class="device-chiller-btn is-active" data-chiller="normal">
+                        <span class="device-chiller-btn__en device-mono">NORMAL</span>
+                        <span class="device-chiller-btn__ja">通常</span>
+                      </button>
+                      <button type="button" class="device-chiller-btn" data-chiller="digital">
+                        <span class="device-chiller-btn__en device-mono">SINGLE DIGITAL</span>
+                        <span class="device-chiller-btn__ja">単相デジタル</span>
+                      </button>
+                    </div>
+                  </div>
+                  <label class="device-cmd device-cmd--slider device-cmd--void">
+                    <span class="device-cmd__label">
+                      <span class="device-cmd__label-en device-mono">VOID LIGHTING</span>
+                      <span class="device-cmd__label-ja">VOID 照明</span>
+                    </span>
+                    <span class="device-void-scale device-mono"
+                      ><span>Deep Blue 深青</span><span>Absolute Black 漆黒</span></span
+                    >
+                    <input
+                      type="range"
+                      id="deviceVoidLightRange"
+                      min="0"
+                      max="100"
+                      value="55"
+                      aria-valuetext="55%"
+                    />
+                    <span class="device-cmd__readout device-mono" id="deviceVoidLightReadout">55%</span>
+                  </label>
+                </div>
+              </div>
+              <p class="device-feedback device-serif">
+                前回の没入深度（比喩）：
+                <span class="device-mono">4,000m equivalent</span>
+                <span class="device-feedback__en">Last Immersion Depth</span>
+                <span class="device-feedback__note"
+                  >セッション直後の「深さ」の詩的指標です（デモ · 実測ではありません）</span
+                >
+              </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="device-ai-advisor">
+            <h3 class="device-ai-advisor__heading">
+              <span class="device-ai-advisor__heading-ja">AIアドバイザログ</span>
+              <span class="device-ai-advisor__heading-en device-mono">AI ADVISOR LOG</span>
+            </h3>
+            <p class="device-ai-advisor__lead">
+              リングとコア端末のデータをもとに、10秒周期で更新される提案です（英日併記 · デモ）。
+            </p>
+            <div class="device-ai-advisor__out device-mono" id="deviceAdvisorOut" aria-live="polite"></div>
+          </div>
+
+          <div class="device-system-log">
+            <h3 class="device-system-log__heading">
+              <span class="device-system-log__heading-ja">システムログ</span>
+              <span class="device-system-log__heading-en device-mono">SYSTEM LOG</span>
+            </h3>
+            <ul class="device-system-log__list device-mono" id="deviceSyncLog"></ul>
+          </div>
+        </section>
+
+        <section class="dash-panel dash-panel--half layout-slot-6" data-min-tier="A">
+          <span class="dash-panel__corner dash-panel__corner--tl"></span>
+          <span class="dash-panel__corner dash-panel__corner--tr"></span>
+          <span class="dash-panel__corner dash-panel__corner--bl"></span>
+          <span class="dash-panel__corner dash-panel__corner--br"></span>
+          <h2 class="dash-panel__title">施設利用履歴</h2>
+          <ul class="history-list">
+            <li class="history-list__item">
+              <span>サウナセッション · ロウリュ標準</span>
+              <span class="history-list__date">2026-04-02</span>
+            </li>
+            <li class="history-list__item">
+              <span>湖水ライン · クールダウン</span>
+              <span class="history-list__date">2026-03-18</span>
+            </li>
+            <li class="history-list__item">
+              <span>外気浴デッキ · ミスト</span>
+              <span class="history-list__date">2026-03-04</span>
+            </li>
+          </ul>
+        </section>
+
+        <section class="dash-panel dash-panel--full layout-slot-7" data-min-tier="A">
+          <span class="dash-panel__corner dash-panel__corner--tl"></span>
+          <span class="dash-panel__corner dash-panel__corner--tr"></span>
+          <span class="dash-panel__corner dash-panel__corner--bl"></span>
+          <span class="dash-panel__corner dash-panel__corner--br"></span>
+          <h2 class="dash-panel__title">没入ログ · トレンド（過去14日）</h2>
+          <p style="font-size: 0.78rem; color: var(--dash-muted); margin: 0 0 0.5rem">
+            没入指数と静寂深度の推移（デモデータ · Chart.js）
+          </p>
+          <div class="chart-wrap">
+            <canvas id="immersionChart" aria-label="没入データの折れ線グラフ"></canvas>
+          </div>
+        </section>
+
+        <section class="dash-panel dash-panel--half layout-slot-8" data-min-tier="A">
+          <span class="dash-panel__corner dash-panel__corner--tl"></span>
+          <span class="dash-panel__corner dash-panel__corner--tr"></span>
+          <span class="dash-panel__corner dash-panel__corner--bl"></span>
+          <span class="dash-panel__corner dash-panel__corner--br"></span>
+          <h2 class="dash-panel__title">UPGRADE PLAN</h2>
+          <p class="upgrade-match-label">現在のプラン適合率（プロファイル照合）</p>
+          <div class="upgrade-progress-track" aria-hidden="true">
+            <div class="upgrade-progress-fill" id="upgradeProgressFill"></div>
+          </div>
+          <p class="upgrade-match-value" id="upgradeMatchPct">—</p>
+          <p class="upgrade-note">
+            上位階層は審査・招待に基づきます。表示はデモ用の推定値です。
+          </p>
+          <button type="button" class="upgrade-request-btn" id="upgradeRequestBtn">
+            REQUEST UPGRADE
+          </button>
+          <p class="upgrade-request-status" id="upgradeRequestStatus" aria-live="polite"></p>
+        </section>
+
+        <section class="dash-panel dash-panel--full layout-slot-9" data-min-tier="A">
+          <span class="dash-panel__corner dash-panel__corner--tl"></span>
+          <span class="dash-panel__corner dash-panel__corner--tr"></span>
+          <span class="dash-panel__corner dash-panel__corner--bl"></span>
+          <span class="dash-panel__corner dash-panel__corner--br"></span>
+          <h2 class="dash-panel__title">Add-on Services</h2>
+          <p style="font-size: 0.72rem; color: var(--dash-muted); margin: 0 0 0.75rem">
+            オプションサービス（デモ）
+          </p>
+          <table class="addon-table">
+            <tbody>
+              <tr>
+                <td>Oxygen Boost</td>
+                <td class="addon-table__price">¥12,000</td>
+                <td class="addon-table__action">
+                  <button
+                    type="button"
+                    class="addon-btn"
+                    data-addon="oxygen"
+                    data-addon-price="12000"
+                  >
+                    ACTIVATE
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td>Dietary Customization</td>
+                <td class="addon-table__price">¥8,500</td>
+                <td class="addon-table__action">
+                  <button
+                    type="button"
+                    class="addon-btn"
+                    data-addon="diet"
+                    data-addon-price="8500"
+                  >
+                    ACTIVATE
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td>Neural Soundscape</td>
+                <td class="addon-table__price">¥15,800</td>
+                <td class="addon-table__action">
+                  <button
+                    type="button"
+                    class="addon-btn"
+                    data-addon="neural"
+                    data-addon-price="15800"
+                  >
+                    ACTIVATE
+                  </button>
+                </td>
+              </tr>
+              <tr class="addon-total-row">
+                <td colspan="2">オプション合計（デモ · 税別）</td>
+                <td class="addon-table__action">
+                  <span class="addon-total-value" id="addonTotalYen">¥0</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="dash-panel dash-panel--full layout-slot-10" data-min-tier="A">
+          <span class="dash-panel__corner dash-panel__corner--tl"></span>
+          <span class="dash-panel__corner dash-panel__corner--tr"></span>
+          <span class="dash-panel__corner dash-panel__corner--bl"></span>
+          <span class="dash-panel__corner dash-panel__corner--br"></span>
+          <h2 class="dash-panel__title">カスタマイズ · Customization</h2>
+          <p style="font-size: 0.72rem; color: var(--dash-muted); margin: 0 0 0.5rem">
+            サウナ・アロマ・照明など次回滞在先プリセット（デモ · 実機未連動）
+          </p>
+          <p class="customize-save-hint" id="customizeSaveHint"></p>
+          <div class="prearrival-grid" id="customizationControls">
+            <div class="dash-slider">
+              <div class="dash-slider__head">
+                <span class="dash-slider__label">サウナ温度 · SAUNA TEMP</span>
+                <span class="dash-slider__readout" id="saunaTempPreReadout">92°C</span>
+              </div>
+              <input
+                type="range"
+                id="saunaTempPre"
+                min="80"
+                max="110"
+                step="1"
+                value="92"
+                aria-label="到着前サウナ温度"
+              />
+            </div>
+            <fieldset class="scent-fieldset">
+              <legend>アンビエント香り · AMBIENT SCENT</legend>
+              <div class="segmented" role="radiogroup" aria-label="香りのプリセット">
+                <button type="button" class="segment is-active" data-scent="cedar">
+                  Cedar
+                </button>
+                <button type="button" class="segment" data-scent="moss">Moss</button>
+                <button type="button" class="segment" data-scent="deepsea">
+                  Deep Sea
+                </button>
+              </div>
+            </fieldset>
+            <div class="linen-row">
+              <span class="linen-row__label">リネン質感 · LINEN TEXTURE</span>
+              <div class="linen-toggle" role="group" aria-label="リネン硬さ">
+                <button type="button" class="linen-toggle__btn is-active" data-linen="hard">
+                  Hard
+                </button>
+                <button type="button" class="linen-toggle__btn" data-linen="soft">
+                  Soft
+                </button>
+              </div>
+            </div>
+            <div class="dash-slider">
+              <div class="dash-slider__head">
+                <span class="dash-slider__label">照明 · 色温度 LIGHT CCT</span>
+                <span class="dash-slider__readout" id="preCctReadout">3200K</span>
+              </div>
+              <input
+                type="range"
+                id="preCctRange"
+                min="2400"
+                max="5200"
+                step="50"
+                value="3200"
+                aria-label="照明色温度プリセット"
+              />
+            </div>
+            <div class="dash-slider">
+              <div class="dash-slider__head">
+                <span class="dash-slider__label">照明 · レベル LIGHT LEVEL</span>
+                <span class="dash-slider__readout" id="preLightLevelReadout">62%</span>
+              </div>
+              <input
+                type="range"
+                id="preLightLevelRange"
+                min="0"
+                max="100"
+                step="1"
+                value="62"
+                aria-label="照明レベルプリセット"
+              />
+            </div>
+          </div>
+          <div class="customize-save-row">
+            <button type="button" class="customize-save-btn" id="customizeSaveBtn" disabled>
+              変更を保存（クラウド同期 · デモ）
+            </button>
+          </div>
+        </section>
+
+
+        <!-- B〜 環境 -->
+        <section class="dash-panel dash-panel--half layout-slot-11" data-min-tier="B">
+          <span class="dash-panel__corner dash-panel__corner--tl"></span>
+          <span class="dash-panel__corner dash-panel__corner--tr"></span>
+          <span class="dash-panel__corner dash-panel__corner--bl"></span>
+          <span class="dash-panel__corner dash-panel__corner--br"></span>
+          <h2 class="dash-panel__title">ヴィラ環境 · ライブ</h2>
+          <div class="env-row">
+            <div class="env-chip">
+              <span class="env-chip__label">酸素濃度</span>
+              <span class="env-chip__value" data-live="o2">21.0%</span>
+            </div>
+            <div class="env-chip">
+              <span class="env-chip__label">湿度</span>
+              <span class="env-chip__value" data-live="hum">65.0%</span>
+            </div>
+            <div class="env-chip">
+              <span class="env-chip__label">二酸化炭素</span>
+              <span class="env-chip__value" data-live="co2">412 ppm</span>
+            </div>
+            <div class="env-chip">
+              <span class="env-chip__label">サウナ床温度</span>
+              <span class="env-chip__value" data-live="bench">42.3°C</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="dash-panel dash-panel--half layout-slot-12" data-min-tier="B">
+          <span class="dash-panel__corner dash-panel__corner--tl"></span>
+          <span class="dash-panel__corner dash-panel__corner--tr"></span>
+          <span class="dash-panel__corner dash-panel__corner--bl"></span>
+          <span class="dash-panel__corner dash-panel__corner--br"></span>
+          <h2 class="dash-panel__title">熱源スタック</h2>
+          <div class="env-row">
+            <div class="env-chip">
+              <span class="env-chip__label">ストーンコア</span>
+              <span class="env-chip__value" data-live="stone">88.1°C</span>
+            </div>
+            <div class="env-chip">
+              <span class="env-chip__label">露点</span>
+              <span class="env-chip__value" data-live="dew">12.4°C</span>
+            </div>
+            <div class="env-chip">
+              <span class="env-chip__label">チラー（水風呂）</span>
+              <span class="env-chip__value" data-live="chiller">8.7°C</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Y〜 スライダー -->
+        <section class="dash-panel dash-panel--half layout-slot-13" data-min-tier="Y">
+          <span class="dash-panel__corner dash-panel__corner--tl"></span>
+          <span class="dash-panel__corner dash-panel__corner--tr"></span>
+          <span class="dash-panel__corner dash-panel__corner--bl"></span>
+          <span class="dash-panel__corner dash-panel__corner--br"></span>
+          <h2 class="dash-panel__title">空間コントロール（デモUI）</h2>
+          <div class="dash-slider">
+            <div class="dash-slider__head">
+              <span class="dash-slider__label">照明 · 色温度</span>
+              <span class="dash-slider__readout" id="cctReadout">3200K</span>
+            </div>
+            <input
+              type="range"
+              id="cctRange"
+              min="2400"
+              max="5200"
+              step="50"
+              value="3200"
+              aria-label="照明の色温度"
+            />
+          </div>
+          <div class="dash-slider">
+            <div class="dash-slider__head">
+              <span class="dash-slider__label">サーフェスサウンド · 音量</span>
+              <span class="dash-slider__readout" id="volReadout">-18.0 dB</span>
+            </div>
+            <input
+              type="range"
+              id="volRange"
+              min="-42"
+              max="-6"
+              step="0.5"
+              value="-18"
+              aria-label="サーフェスサウンド音量"
+            />
+          </div>
+          <div class="dash-slider">
+            <div class="dash-slider__head">
+              <span class="dash-slider__label">照明 · ゴールド輝度（Y / S）</span>
+              <span class="dash-slider__readout" id="goldLuxReadout">65%</span>
+            </div>
+            <input
+              type="range"
+              id="goldLuxRange"
+              min="0"
+              max="100"
+              step="1"
+              value="65"
+              aria-label="照明のゴールド輝度"
+            />
+            <div class="gold-lux-preview" id="goldLuxPreview" aria-hidden="true"></div>
+          </div>
+        </section>
+
+        <section class="dash-panel dash-panel--half layout-slot-14" data-min-tier="Y">
+          <span class="dash-panel__corner dash-panel__corner--tl"></span>
+          <span class="dash-panel__corner dash-panel__corner--tr"></span>
+          <span class="dash-panel__corner dash-panel__corner--bl"></span>
+          <span class="dash-panel__corner dash-panel__corner--br"></span>
+          <h2 class="dash-panel__title">シーンプリセット</h2>
+          <p style="font-size: 0.78rem; color: var(--dash-muted); margin: 0">
+            デモ表示のみ。実機連動はありません。
+          </p>
+        </section>
+
+        <!-- S〜 -->
+        <section class="dash-panel dash-panel--half layout-slot-15" data-min-tier="S">
+          <span class="dash-panel__corner dash-panel__corner--tl"></span>
+          <span class="dash-panel__corner dash-panel__corner--tr"></span>
+          <span class="dash-panel__corner dash-panel__corner--bl"></span>
+          <span class="dash-panel__corner dash-panel__corner--br"></span>
+          <h2 class="dash-panel__title">宿泊 · リクエスト</h2>
+          <form class="stay-form" id="stayForm">
+            <label
+              >チェックイン
+              <input type="date" name="in" value="2026-05-01" />
+            </label>
+            <label
+              >チェックアウト
+              <input type="date" name="out" value="2026-05-03" />
+            </label>
+            <button type="submit">仮押さえを申請</button>
+          </form>
+        </section>
+
+        <section class="dash-panel dash-panel--half layout-slot-16" data-min-tier="S">
+          <span class="dash-panel__corner dash-panel__corner--tl"></span>
+          <span class="dash-panel__corner dash-panel__corner--tr"></span>
+          <span class="dash-panel__corner dash-panel__corner--bl"></span>
+          <span class="dash-panel__corner dash-panel__corner--br"></span>
+          <h2 class="dash-panel__title">専属バトラー · 専用チャネル</h2>
+          <div class="chat-log" id="chatLog">
+            <div class="chat-bubble chat-bubble--them">
+              ご到着時の薪の立ち上がりは、お好みの「深め」にプリセット済みです。
+            </div>
+            <div class="chat-bubble chat-bubble--me">
+              水風呂は通常より 0.5°C 冷ためでお願いします。
+            </div>
+          </div>
+          <div class="chat-input-row">
+            <input type="text" id="chatInput" placeholder="メッセージを入力…" autocomplete="off" />
+            <button type="button" id="chatSend">送信</button>
+          </div>
+        </section>
+
+        <section class="dash-panel dash-panel--full layout-slot-17" data-min-tier="S">
+          <span class="dash-panel__corner dash-panel__corner--tl"></span>
+          <span class="dash-panel__corner dash-panel__corner--tr"></span>
+          <span class="dash-panel__corner dash-panel__corner--bl"></span>
+          <span class="dash-panel__corner dash-panel__corner--br"></span>
+          <h2 class="dash-panel__title">Depth of Chill · ととのい予測</h2>
+          <p class="depth-chill-note" style="font-size: 0.72rem; color: var(--dash-muted); margin: 0 0 0.5rem">
+            凪 燈専用 · 深部クールダウン到達確率と回復曲線（デモ）
+          </p>
+          <canvas
+            class="algo-canvas depth-chill-canvas"
+            id="chillDepthCanvas"
+            width="800"
+            height="200"
+            aria-label="Depth of Chill 解析グラフ（デモ）"
+          ></canvas>
+          <p class="algo-legend" id="chillDepthLegend">深さ指数 · 予測残響（デモ）</p>
+        </section>
+
+        <section class="dash-panel dash-panel--full layout-slot-18" data-min-tier="S">
+          <span class="dash-panel__corner dash-panel__corner--tl"></span>
+          <span class="dash-panel__corner dash-panel__corner--tr"></span>
+          <span class="dash-panel__corner dash-panel__corner--bl"></span>
+          <span class="dash-panel__corner dash-panel__corner--br"></span>
+          <h2 class="dash-panel__title">AI · ととのいアルゴリズム</h2>
+          <canvas
+            class="algo-canvas"
+            id="algoCanvas"
+            width="800"
+            height="220"
+            aria-label="アルゴリズム出力の時系列グラフ（デモ）"
+          ></canvas>
+          <p class="algo-legend" id="algoLegend">
+            安定度 · 回復指数 · 神経負荷（デモ用の擬似信号）
+          </p>
+        </section>
+
+        <!-- S+ -->
+        <section class="dash-panel dash-panel--half layout-slot-19" data-min-tier="SPLUS">
+          <span class="dash-panel__corner dash-panel__corner--tl"></span>
+          <span class="dash-panel__corner dash-panel__corner--tr"></span>
+          <span class="dash-panel__corner dash-panel__corner--bl"></span>
+          <span class="dash-panel__corner dash-panel__corner--br"></span>
+          <h2 class="dash-panel__title">Neural Sync Waveform</h2>
+          <p class="splus-panel-note">干渉縞 · 複数帯域の位相衝突（デモ · 心拍表示はステータスバーを置換）</p>
+          <div class="eeg-wrap eeg-wrap--sync">
+            <canvas class="eeg-canvas" id="eegCanvas" width="600" height="160"></canvas>
+          </div>
+          <p class="algo-legend" id="eegLegend">干渉ビート · 位相ドリフト（デモ）</p>
+        </section>
+
+        <section class="dash-panel dash-panel--half layout-slot-20" data-min-tier="SPLUS">
+          <span class="dash-panel__corner dash-panel__corner--tl"></span>
+          <span class="dash-panel__corner dash-panel__corner--tr"></span>
+          <span class="dash-panel__corner dash-panel__corner--bl"></span>
+          <span class="dash-panel__corner dash-panel__corner--br"></span>
+          <h2 class="dash-panel__title">Time Dilation Monitor</h2>
+          <p class="splus-panel-note">現実時刻とは独立した認知クロック（デモ）</p>
+          <div class="cognitive-time-block">
+            <span class="cognitive-time-label">COGNITIVE TIME</span>
+            <time class="cognitive-time-readout" id="cognitiveTimeReadout">T+00:00:00.000</time>
+            <span class="cognitive-time-rate" id="cognitiveTimeRate">φ × 基準（1.618×）</span>
+          </div>
+        </section>
+
+        <section class="dash-panel dash-panel--half layout-slot-21" data-min-tier="SPLUS">
+          <span class="dash-panel__corner dash-panel__corner--tl"></span>
+          <span class="dash-panel__corner dash-panel__corner--tr"></span>
+          <span class="dash-panel__corner dash-panel__corner--bl"></span>
+          <span class="dash-panel__corner dash-panel__corner--br"></span>
+          <h2 class="dash-panel__title">Environment Hijack</h2>
+          <p class="splus-panel-note">
+            通常階層ではロックされた環境ソース（架空 · 実接続なし）
+          </p>
+          <div class="hijack-toggle-grid">
+            <label class="hijack-toggle">
+              <input type="checkbox" id="hijackLakeAudio" />
+              <span class="hijack-toggle__ui"></span>
+              <span class="hijack-toggle__text">LAKE BOTTOM AUDIO</span>
+            </label>
+            <label class="hijack-toggle">
+              <input type="checkbox" id="hijackDroneView" />
+              <span class="hijack-toggle__ui"></span>
+              <span class="hijack-toggle__text">DRONE VIEW</span>
+            </label>
+          </div>
+        </section>
+
+        <section class="dash-panel dash-panel--full layout-slot-22" data-min-tier="SPLUS">
+          <span class="dash-panel__corner dash-panel__corner--tl"></span>
+          <span class="dash-panel__corner dash-panel__corner--tr"></span>
+          <span class="dash-panel__corner dash-panel__corner--bl"></span>
+          <span class="dash-panel__corner dash-panel__corner--br"></span>
+          <h2 class="dash-panel__title">The Black Box（不可視領域）</h2>
+          <p style="font-size: 0.78rem; color: var(--dash-muted); margin: 0 0 0.5rem">
+            不可視領域への物理解錠は、招待状態と脳波閾値の双方が一致した場合のみ許可されます（デモ）。
+          </p>
+          <button type="button" class="blackbox-btn" id="blackboxBtn">
+            ブラックボックスを解錠
+          </button>
+        </section>
+
+        <section class="dash-panel dash-panel--half layout-slot-23" data-min-tier="SPLUS">
+          <span class="dash-panel__corner dash-panel__corner--tl"></span>
+          <span class="dash-panel__corner dash-panel__corner--tr"></span>
+          <span class="dash-panel__corner dash-panel__corner--bl"></span>
+          <span class="dash-panel__corner dash-panel__corner--br"></span>
+          <h2 class="dash-panel__title">Black-market Concierge（S+ 限定）</h2>
+          <p style="font-size: 0.72rem; color: var(--dash-muted); margin: 0 0 0.65rem">
+            架空の裏窓口です。法律・倫理の境界を題材にした演出のみで、実サービスではありません。
+          </p>
+          <p style="font-size: 0.72rem; line-height: 1.65; color: rgba(230, 200, 195, 0.75); margin: 0 0 0.5rem">
+            <strong style="font-weight: 500">Midnight Lake Float</strong>
+            — 漆黒の湖の中央で単独浮遊するボート手配（フィクション）。<br />
+            <strong style="font-weight: 500">Sensory Silence</strong>
+            — 敷地内照明を10分間完全消灯し「本物の暗闇」を生成（フィクション）。
+          </p>
+          <p style="font-size: 0.65rem; color: var(--dash-muted); margin: 0">
+            左下の <strong>BLACK CONCIERGE</strong> からコマンドラインを開き、
+            <code style="font-family: var(--dash-mono)">MIDNIGHT_FLOAT</code> または
+            <code style="font-family: var(--dash-mono)">SENSORY_SILENCE</code> を入力できます。
+          </p>
+        </section>
+      </div>
+
+      <div class="mypage-bottom" data-min-tier="A">
+        <button
+          type="button"
+          class="cal-toggle-btn"
+          id="calToggleBtn"
+          aria-expanded="false"
+          aria-controls="calendarSection"
+        >
+          予約状況を見る
+        </button>
+        <section
+          class="dash-panel dash-panel--wide cal-panel"
+          id="calendarSection"
+          data-min-tier="A"
+          hidden
+        >
+          <span class="dash-panel__corner dash-panel__corner--tl"></span>
+          <span class="dash-panel__corner dash-panel__corner--tr"></span>
+          <span class="dash-panel__corner dash-panel__corner--bl"></span>
+          <span class="dash-panel__corner dash-panel__corner--br"></span>
+          <h2 class="dash-panel__title">予約カレンダー（2026年4月 · デモ）</h2>
+          <p style="font-size: 0.78rem; color: var(--dash-muted); margin: 0 0 0.85rem">
+            金枠の日が既存の予約枠です。実際の予約とは連動していません。
+          </p>
+          <div class="cal-grid" id="miniCal" aria-label="今月の予約状況（デモ）"></div>
+        </section>
+      </div>
+    </main>
+
+    <button
+      type="button"
+      class="butler-fab"
+      id="butlerFab"
+      data-min-tier="S"
+      aria-expanded="false"
+      aria-controls="butlerTerminal"
+    >
+      REQUEST BUTLER
+    </button>
+
+    <div
+      class="butler-terminal"
+      id="butlerTerminal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="butlerTermTitle"
+      aria-hidden="true"
+    >
+      <div class="butler-terminal__chrome">
+        <span id="butlerTermTitle">バトラー · セキュアターミナル</span>
+        <button type="button" class="butler-terminal__close" id="butlerClose" aria-label="閉じる">
+          ×
+        </button>
+      </div>
+      <div class="butler-terminal__body" id="butlerTermLog"></div>
+      <div class="butler-terminal__input-row">
+        <span class="butler-terminal__prompt">&gt;</span>
+        <input
+          type="text"
+          id="butlerTermInput"
+          placeholder="コマンドまたはメッセージ…"
+          autocomplete="off"
+        />
+        <button type="button" class="butler-terminal__exec" id="butlerTermSend">
+          EXEC
+        </button>
+      </div>
+    </div>
+
+    <button
+      type="button"
+      class="bm-fab"
+      id="bmFab"
+      data-min-tier="SPLUS"
+      aria-expanded="false"
+      aria-controls="bmTerminal"
+    >
+      BLACK<br />CONCIERGE
+    </button>
+
+    <div
+      class="bm-terminal"
+      id="bmTerminal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="bmTermTitle"
+      aria-hidden="true"
+    >
+      <div class="bm-terminal__chrome">
+        <span id="bmTermTitle">BLACK-MARKET · CONCIERGE</span>
+        <button type="button" class="bm-terminal__close" id="bmClose" aria-label="閉じる">
+          ×
+        </button>
+      </div>
+      <div class="bm-terminal__menu">
+        コマンド例:
+        <code>MIDNIGHT_FLOAT</code> · <code>SENSORY_SILENCE</code> ·
+        <code>HELP</code>
+      </div>
+      <div class="bm-terminal__body" id="bmTermLog"></div>
+      <div class="bm-terminal__input-row">
+        <span class="bm-terminal__prompt">#</span>
+        <input
+          type="text"
+          id="bmTermInput"
+          placeholder="request_…"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button type="button" class="bm-terminal__exec" id="bmTermSend">RUN</button>
+      </div>
+    </div>
+
+    <div
+      class="splus-syslog-host"
+      id="splusSyslogHost"
+      data-min-tier="SPLUS"
+      aria-live="polite"
+      aria-atomic="false"
+    ></div>
+
+    <button
+      type="button"
+      class="void-execute-btn"
+      id="voidExecuteBtn"
+      data-min-tier="SPLUS"
+      aria-label="VOID シーケンスを実行（デモ演出）"
+    >
+      EXECUTE VOID
+    </button>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script>
+      (function () {
+        var TIER_RANK = { A: 1, B: 2, Y: 3, S: 4, SPLUS: 5 };
+        var VALID = ["A", "B", "Y", "S", "SPLUS"];
+        var PLAN_LABELS_JA = {
+          A: "A（アウェイク）",
+          B: "B（ブランク）",
+          Y: "Y（イールド）",
+          S: "S（サブマージ）",
+          SPLUS: "S+（シークレット+）",
+        };
+
+        var root = document.getElementById("mypageRoot");
+        var select = document.getElementById("planSelect");
+        var badge = document.getElementById("planBadge");
+        var rebootOverlay = document.getElementById("rebootOverlay");
+        var rebootStream = document.getElementById("rebootStream");
+
+        var cctRange = document.getElementById("cctRange");
+        var cctReadout = document.getElementById("cctReadout");
+        var volRange = document.getElementById("volRange");
+        var volReadout = document.getElementById("volReadout");
+
+        var chatLog = document.getElementById("chatLog");
+        var chatInput = document.getElementById("chatInput");
+        var chatSend = document.getElementById("chatSend");
+        var stayForm = document.getElementById("stayForm");
+        var blackboxBtn = document.getElementById("blackboxBtn");
+        var calToggleBtn = document.getElementById("calToggleBtn");
+        var calendarSection = document.getElementById("calendarSection");
+
+        var statusHr = document.getElementById("statusHr");
+        var statusTemp = document.getElementById("statusTemp");
+        var statusO2 = document.getElementById("statusO2");
+
+        var goldLuxRange = document.getElementById("goldLuxRange");
+        var goldLuxReadout = document.getElementById("goldLuxReadout");
+
+        var butlerFab = document.getElementById("butlerFab");
+        var butlerTerminal = document.getElementById("butlerTerminal");
+        var butlerClose = document.getElementById("butlerClose");
+        var butlerTermLog = document.getElementById("butlerTermLog");
+        var butlerTermInput = document.getElementById("butlerTermInput");
+        var butlerTermSend = document.getElementById("butlerTermSend");
+
+        var upgradeProgressFill = document.getElementById("upgradeProgressFill");
+        var upgradeMatchPct = document.getElementById("upgradeMatchPct");
+        var saunaTempPre = document.getElementById("saunaTempPre");
+        var saunaTempPreReadout = document.getElementById("saunaTempPreReadout");
+        var scentSegments = document.querySelectorAll(".segment[data-scent]");
+        var linenBtns = document.querySelectorAll(".linen-toggle__btn[data-linen]");
+        var addonBtns = document.querySelectorAll(".addon-btn[data-addon]");
+        var addonTotalYen = document.getElementById("addonTotalYen");
+        var remoteConfigToast = document.getElementById("remoteConfigToast");
+        var upgradeRequestBtn = document.getElementById("upgradeRequestBtn");
+        var upgradeRequestStatus = document.getElementById("upgradeRequestStatus");
+        var preCctRange = document.getElementById("preCctRange");
+        var preCctReadout = document.getElementById("preCctReadout");
+        var preLightLevelRange = document.getElementById("preLightLevelRange");
+        var preLightLevelReadout = document.getElementById("preLightLevelReadout");
+        var membershipCapacity = document.getElementById("membershipCapacity");
+
+        var statusNeuralCanvas = document.getElementById("statusNeuralCanvas");
+        var cognitiveTimeReadout = document.getElementById("cognitiveTimeReadout");
+        var hijackLakeAudio = document.getElementById("hijackLakeAudio");
+        var hijackDroneView = document.getElementById("hijackDroneView");
+        var voidCrashOverlay = document.getElementById("voidCrashOverlay");
+        var voidExecuteBtn = document.getElementById("voidExecuteBtn");
+        var splusSyslogHost = document.getElementById("splusSyslogHost");
+
+        var bmFab = document.getElementById("bmFab");
+        var bmTerminal = document.getElementById("bmTerminal");
+        var bmClose = document.getElementById("bmClose");
+        var bmTermLog = document.getElementById("bmTermLog");
+        var bmTermInput = document.getElementById("bmTermInput");
+        var bmTermSend = document.getElementById("bmTermSend");
+
+        var algoCanvas = document.getElementById("algoCanvas");
+        var algoLegend = document.getElementById("algoLegend");
+        var eegCanvas = document.getElementById("eegCanvas");
+        var eegLegend = document.getElementById("eegLegend");
+        var chillDepthCanvas = document.getElementById("chillDepthCanvas");
+        var chillDepthLegend = document.getElementById("chillDepthLegend");
+
+        var biometricEntryOverlay = document.getElementById("biometricEntryOverlay");
+        var biometricEntryText = document.getElementById("biometricEntryText");
+        var identityCard = document.getElementById("identityCard");
+        var identityAvatar = document.getElementById("identityAvatar");
+        var profileDisplayName = document.getElementById("profileDisplayName");
+        var profileMemberId = document.getElementById("profileMemberId");
+        var profilePlanLine = document.getElementById("profilePlanLine");
+        var profileJob = document.getElementById("profileJob");
+        var profileTagline = document.getElementById("profileTagline");
+        var bioTerminalHint = document.getElementById("bioTerminalHint");
+        var bioTerminalGrid = document.getElementById("bioTerminalGrid");
+        var bioBlood = document.getElementById("bioBlood");
+        var bioRestHr = document.getElementById("bioRestHr");
+        var bioHeat = document.getElementById("bioHeat");
+        var bioCold = document.getElementById("bioCold");
+        var bioNeuralSyncBlock = document.getElementById("bioNeuralSyncBlock");
+        var bioNeuralSyncCanvas = document.getElementById("bioNeuralSyncCanvas");
+        var mentalArchiveCanvas = document.getElementById("mentalArchiveCanvas");
+        var mentalArchiveState = document.getElementById("mentalArchiveState");
+        var prefDietary = document.getElementById("prefDietary");
+        var prefTemp = document.getElementById("prefTemp");
+        var customizeSaveBtn = document.getElementById("customizeSaveBtn");
+        var customizeSaveHint = document.getElementById("customizeSaveHint");
+        var customizationControls = document.getElementById("customizationControls");
+
+        var deviceAiSyncSection = document.getElementById("deviceAiSyncSection");
+        var deviceRingPulse = document.getElementById("deviceRingPulse");
+        var deviceRingCoreTemp = document.getElementById("deviceRingCoreTemp");
+        var deviceRingSpo2 = document.getElementById("deviceRingSpo2");
+        var deviceRingNeuralTrend = document.getElementById("deviceRingNeuralTrend");
+        var deviceRingNeuralCanvas = document.getElementById("deviceRingNeuralCanvas");
+        var deviceRingNeuralWrap = document.querySelector(".device-ring-neural");
+        var deviceBlockedCount = document.getElementById("deviceBlockedCount");
+        var deviceSilentToggle = document.getElementById("deviceSilentToggle");
+        var deviceSilentToggleText = deviceSilentToggle
+          ? deviceSilentToggle.querySelector(".device-silent-toggle__text")
+          : null;
+        var deviceDetoxIcons = document.getElementById("deviceDetoxIcons");
+        var deviceEnvLocked = document.getElementById("deviceEnvLocked");
+        var deviceEnvControls = document.getElementById("deviceEnvControls");
+        var deviceLoylyRange = document.getElementById("deviceLoylyRange");
+        var deviceLoylyReadout = document.getElementById("deviceLoylyReadout");
+        var deviceVoidLightRange = document.getElementById("deviceVoidLightRange");
+        var deviceVoidLightReadout = document.getElementById("deviceVoidLightReadout");
+        var deviceSosBtn = document.getElementById("deviceSosBtn");
+        var deviceSyncLog = document.getElementById("deviceSyncLog");
+        var deviceAdvisorOut = document.getElementById("deviceAdvisorOut");
+        var deviceGlyphs = document.querySelectorAll("[data-live-glow]");
+
+        var deviceBioPhase = 0;
+        var deviceBlockedTotal = 42;
+        var deviceAdvisorTimer = null;
+        var deviceTypingTimer = null;
+        var deviceRingNeuralPhase = 0;
+
+        /** AI Advisor 用メッセージプール（英日併記 · デモ） */
+        var DEVICE_ADVISOR_POOL = [
+          {
+            a: "Heart Rate Variability indicates deep relaxation.",
+            aJa: "心拍のばらつき（HRV）から、深いリラックス状態と推定されます。",
+            r: "Next Action: 12°C Lake Dive for 2 mins.",
+            rJa: "次の一手：12°C の湖水ダイブを約2分。",
+            t: "Core Body Temp at peak in 120s. Prepare to exit sauna.",
+            tJa: "深部体温は約120秒後にピーク予測。サウナ退出の準備を。",
+          },
+          {
+            a: "SpO₂ envelope stable; peripheral load nominal.",
+            aJa: "血中酸素は安定域。末梢負荷も名目上問題ありません。",
+            r: "Recommendation: extend löyly burst by 6% then switch to cold lane.",
+            rJa: "推奨：ロウリュを約6%強めたあと、冷水レーンへ移行。",
+            t: "Hydration window closes in 90s.",
+            tJa: "水分補給の最適ウィンドウは約90秒で閉じます。",
+          },
+          {
+            a: "Thermal gradient suggests slow-wave dominant recovery.",
+            aJa: "温度勾配から、遅い脳波優位の回復モードが示唆されます。",
+            r: "Next Action: breath-hold drill 0:45 at waterline (supervised).",
+            rJa: "次：水際で0:45の呼吸ホールド（必ず監督下・デモ指示）。",
+            t: "Neural noise floor rising in 200s — schedule silence.",
+            tJa: "約200秒後に神経ノイズ床が上昇見込み。静寂を確保してください。",
+          },
+          {
+            a: "Sympathetic dominance residual is declining (estimated).",
+            aJa: "交感神経優位の残響が低下しています（推定）。",
+            r: "Next: outdoor deck, NE bearing, 4 min (demo cue).",
+            rJa: "次：外気浴デッキ · 北東向き · 4分（デモ指示）。",
+            t: "Core temp peak in ~95s.",
+            tJa: "深部体温ピークまで約95秒。",
+          },
+          {
+            a: "Inter-beat coupling aligns with prior session baseline.",
+            aJa: "拍間結合が前回セッションの基準線と整合しています。",
+            r: "Shift VOID LIGHTING ~12% toward Deep Blue — reduce visual load.",
+            rJa: "VOID照明を深青側へ約12%寄せ、視覚負荷を下げます。",
+            t: "Butler handoff available in 300s.",
+            tJa: "バトラーへの引き継ぎは約300秒後に利用可能（デモ）。",
+          },
+        ];
+
+        /** ログイン（プラン）別プロフィール — Identity / 生体 / 嗜好（デモ） */
+        var PROFILE_DB = {
+          A: {
+            biometricKey: "Awake",
+            displayName: "佐藤 健一",
+            memberId: "AB-1024",
+            job: "若手起業家",
+            tagline: "感覚をリセットしたい",
+            heatIndex: "65 (Standard)",
+            neuralState: "Stable",
+            blood: "A+ · Hb 14.2 / 血小板標準域",
+            coldRecovery: "ΔT 0.42°C/min（Class 2）",
+            dietary: "低ナトリウム（週2まで）",
+            favTemp: "サ室 86°C / 水風 15°C",
+            staticHr: 68,
+            staticTemp: 36.5,
+            staticO2: 21.0,
+          },
+          B: {
+            biometricKey: "Blank",
+            displayName: "伊藤 結衣",
+            memberId: "AB-0852",
+            job: "C・ディレクター",
+            tagline: "遮断性が必要だ",
+            heatIndex: "72 (High)",
+            neuralState: "Beta Focus",
+            blood: "B+ · コルチゾール抑制プロファイル",
+            coldRecovery: "ΔT 0.51°C/min（Class 3）",
+            dietary: "グルテンフリー（要確認）",
+            favTemp: "サ室 90°C / 水風 12°C",
+            staticHr: 71,
+            staticTemp: 36.4,
+            staticO2: 20.9,
+          },
+          Y: {
+            biometricKey: "Yield",
+            displayName: "滝川 蓮",
+            memberId: "AB-0411",
+            job: "アーティスト",
+            tagline: "熱の階調に委ねる",
+            heatIndex: "88 (Expert)",
+            neuralState: "Alpha Alpha",
+            blood: "O− · メラトニン遅延型",
+            coldRecovery: "ΔT 0.63°C/min（Class 4）",
+            dietary: "ヴィーガン（蜂蜜除外）",
+            favTemp: "サ室 92°C / 水風 11°C",
+            staticHr: 74,
+            staticTemp: 36.6,
+            staticO2: 21.1,
+          },
+          S: {
+            biometricKey: "Submerge",
+            displayName: "凪 燈",
+            memberId: "AB-0001",
+            job: "投資家",
+            tagline: "AIによる完璧な管理",
+            heatIndex: "95 (Master)",
+            neuralState: "Deep Theta",
+            blood: "AB+ · 適応血漿分画（制限付）",
+            coldRecovery: "ΔT 0.71°C/min（Class 5）",
+            dietary: "Butler監修 · 完全個別",
+            favTemp: "サ室 可変 / 水風 9.5°C",
+            staticHr: 62,
+            staticTemp: 36.2,
+            staticO2: 21.2,
+          },
+          SPLUS: {
+            biometricKey: "Secret+",
+            displayName: "[UNKNOWN]",
+            memberId: "VOID-00",
+            job: "観測者",
+            tagline: "深淵の先を見たい",
+            heatIndex: "ERR: OVERLIMIT",
+            neuralState: "UNDEFINED / VOID",
+            blood: "—",
+            coldRecovery: "—",
+            dietary: "—",
+            favTemp: "—",
+            staticHr: 0,
+            staticTemp: 36.0,
+            staticO2: 20.6,
+          },
+        };
+
+        /** ステータスバー用のプランA固定値（applyProfileFromPlan で更新） */
+        var profileVitalsStatic = {
+          hr: 72,
+          temp: 36.6,
+          o2: 21.0,
+        };
+
+        var biometricEntryTimer = null;
+        var avatarGlitchTimer = null;
+        var mentalPhase = 0;
+        var chillDepthPhase = 0;
+        var chillDepthData = [];
+
+        var liveState = {
+          o2: 21.0,
+          hum: 65.0,
+          co2: 412,
+          bench: 42.3,
+          stone: 88.1,
+          dew: 12.4,
+          chiller: 8.7,
+        };
+
+        var currentPlan = "A";
+        var initialBoot = true;
+        var rebootLock = false;
+        var immersionChart = null;
+        var butlerTermBootstrapped = false;
+        var bmTermBootstrapped = false;
+
+        /** プラン別の適合率（デモ） */
+        var UPGRADE_MATCH_PCT = { A: 42, B: 55, Y: 68, S: 83, SPLUS: 96 };
+
+        var addonTotalAnimGen = 0;
+        var upgradeAnalyzeTimer = null;
+        var remoteToastTimers = [null, null];
+        var membershipActiveCount = 18;
+        var membershipCap = 20;
+
+        /** 認知時刻の伸縮率（現実1秒あたりの表示秒） */
+        var COGNITIVE_RATE = 1.618033988749895;
+        var cognitiveEpochStart = performance.now();
+        var voidSequenceLock = false;
+
+        var SYSLOG_POOL = [
+          "BIOMETRIC OVERRIDE: ACTIVE",
+          "CONSCIOUSNESS ADAPTATION: 94%",
+          "NEURAL BRIDGE: LOCKED",
+          "SUBJECT COHERENCE: NOMINAL",
+          "MOTOR CORTEX: REMOTE STANDBY",
+          "MEMORY SCRUB: DEFERRED",
+          "SENSORY GATE: OVERRIDDEN",
+          "EXECUTIVE FUNCTION: ROUTED",
+          "VITALS: SYNTHETIC ENVELOPE",
+          "AUDITORY CORTEX: EXTERNAL FEED",
+          "VISUAL STACK: NONSTANDARD SOURCE",
+          "TEMPORAL LOBE: PHASE OFFSET +12ms",
+        ];
+
+        function reducedMotion() {
+          return (
+            window.matchMedia &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          );
+        }
+
+        function resetUpgradeRequestUI() {
+          if (upgradeAnalyzeTimer) {
+            window.clearTimeout(upgradeAnalyzeTimer);
+            upgradeAnalyzeTimer = null;
+          }
+          if (upgradeRequestBtn) {
+            upgradeRequestBtn.disabled = false;
+            upgradeRequestBtn.removeAttribute("aria-busy");
+          }
+          if (upgradeRequestStatus) {
+            upgradeRequestStatus.textContent = "";
+            upgradeRequestStatus.classList.remove("is-analyzing");
+          }
+        }
+
+        function parsePlanFromUrl() {
+          var q = new URLSearchParams(window.location.search).get("plan");
+          if (!q) return "A";
+          var up = String(q).toUpperCase();
+          if (up === "S+") return "SPLUS";
+          return VALID.indexOf(up) !== -1 ? up : "A";
+        }
+
+        function setUrlPlan(plan) {
+          var url = new URL(window.location.href);
+          url.searchParams.set("plan", plan);
+          history.replaceState({ plan: plan }, "", url.toString());
+        }
+
+        function stopAvatarGlitchLoop() {
+          if (avatarGlitchTimer) {
+            window.clearInterval(avatarGlitchTimer);
+            avatarGlitchTimer = null;
+          }
+          if (identityAvatar) {
+            identityAvatar.classList.remove("identity-card__avatar--glitch");
+          }
+        }
+
+        function startAvatarGlitchLoop() {
+          stopAvatarGlitchLoop();
+          if (!identityAvatar || reducedMotion() || currentPlan !== "SPLUS") return;
+          avatarGlitchTimer = window.setInterval(function () {
+            if (currentPlan !== "SPLUS" || !identityAvatar) return;
+            if (Math.random() > 0.22) return;
+            identityAvatar.classList.add("identity-card__avatar--glitch");
+            window.setTimeout(function () {
+              if (identityAvatar) {
+                identityAvatar.classList.remove("identity-card__avatar--glitch");
+              }
+            }, 160 + Math.random() * 120);
+          }, 700);
+        }
+
+        function showBiometricEntry(plan) {
+          if (!biometricEntryOverlay || !biometricEntryText) return;
+          var p = PROFILE_DB[plan];
+          var key = p && p.biometricKey ? p.biometricKey : String(plan);
+          biometricEntryText.textContent =
+            "BIOMETRIC IDENTITY: " + key + " AUTHENTICATED.";
+          biometricEntryOverlay.classList.add("is-active");
+          biometricEntryOverlay.setAttribute("aria-hidden", "false");
+          if (biometricEntryTimer) {
+            window.clearTimeout(biometricEntryTimer);
+            biometricEntryTimer = null;
+          }
+          var dur = reducedMotion() ? 900 : 2600;
+          biometricEntryTimer = window.setTimeout(function () {
+            biometricEntryOverlay.classList.remove("is-active");
+            biometricEntryOverlay.setAttribute("aria-hidden", "true");
+            biometricEntryTimer = null;
+          }, dur);
+        }
+
+        function appendDeviceLog(line) {
+          if (!deviceSyncLog) return;
+          var li = document.createElement("li");
+          var ts = new Date().toLocaleTimeString("ja-JP", {
+            hour12: false,
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+          });
+          li.textContent = "[" + ts + "] " + line;
+          deviceSyncLog.insertBefore(li, deviceSyncLog.firstChild);
+          while (deviceSyncLog.children.length > 12) {
+            deviceSyncLog.removeChild(deviceSyncLog.lastChild);
+          }
+        }
+
+        function pulseDeviceHaptic() {
+          if (!root || reducedMotion()) return;
+          root.classList.remove("device-haptic-shake");
+          void root.offsetWidth;
+          root.classList.add("device-haptic-shake");
+          window.setTimeout(function () {
+            root.classList.remove("device-haptic-shake");
+          }, 320);
+        }
+
+        function updateDeviceEnvironmentVisibility(rank) {
+          if (deviceEnvLocked) {
+            deviceEnvLocked.hidden = rank >= TIER_RANK.S;
+          }
+          if (deviceEnvControls) {
+            deviceEnvControls.hidden = rank < TIER_RANK.S;
+          }
+        }
+
+        function tickDeviceRingLiveBio() {
+          if (!deviceRingPulse || !deviceRingCoreTemp || !deviceRingSpo2) return;
+          deviceBioPhase += 0.11;
+          var p =
+            62 +
+            Math.sin(deviceBioPhase * 1.1) * 0.42 +
+            (Math.random() - 0.5) * 0.06;
+          var t =
+            37.2 +
+            Math.sin(deviceBioPhase * 0.7) * 0.04 +
+            (Math.random() - 0.5) * 0.012;
+          var o =
+            99 +
+            Math.sin(deviceBioPhase * 0.9) * 0.25 +
+            (Math.random() - 0.5) * 0.04;
+          deviceRingPulse.textContent = p.toFixed(1) + " bpm";
+          deviceRingCoreTemp.textContent = t.toFixed(2) + " °C";
+          deviceRingSpo2.textContent = o.toFixed(1) + " %";
+        }
+
+        function pulseDeviceGlyphs() {
+          if (!deviceGlyphs || !deviceGlyphs.length) return;
+          var on = Math.floor(performance.now() / 900) % 2 === 0;
+          deviceGlyphs.forEach(function (g) {
+            g.classList.toggle("is-pulse", on);
+          });
+        }
+
+        function drawDeviceRingNeural() {
+          if (
+            !deviceRingNeuralCanvas ||
+            !deviceRingNeuralWrap ||
+            deviceRingNeuralWrap.hidden ||
+            currentPlan !== "SPLUS"
+          ) {
+            return;
+          }
+          var ctx = deviceRingNeuralCanvas.getContext("2d");
+          var w = deviceRingNeuralCanvas.width;
+          var h = deviceRingNeuralCanvas.height;
+          ctx.fillStyle = "rgba(0,0,0,0.5)";
+          ctx.fillRect(0, 0, w, h);
+          deviceRingNeuralPhase += reducedMotion() ? 0.04 : 0.09;
+          ctx.globalCompositeOperation = "lighter";
+          var layers = [
+            { col: "rgba(197,160,89,0.35)", k: 0.11, v: 1.2 },
+            { col: "rgba(140,200,255,0.28)", k: 0.13, v: 0.95 },
+            { col: "rgba(200,100,160,0.22)", k: 0.15, v: 1.4 },
+          ];
+          for (var L = 0; L < layers.length; L++) {
+            var ly = layers[L];
+            ctx.strokeStyle = ly.col;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            for (var x = 0; x < w; x += 2) {
+              var ang = x * ly.k + deviceRingNeuralPhase * ly.v;
+              var y =
+                h / 2 +
+                Math.sin(ang) * h * 0.32 +
+                Math.sin(ang * 2.8 + L) * h * 0.14 +
+                Math.sin(x * 0.05 + deviceRingNeuralPhase) *
+                  Math.cos(x * 0.047 - deviceRingNeuralPhase * 1.1) *
+                  h *
+                  0.08;
+              if (x === 0) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+          }
+          ctx.globalCompositeOperation = "source-over";
+          ctx.strokeStyle = "rgba(255,255,255,0.06)";
+          for (var gx = 0; gx < w; gx += 14) {
+            ctx.beginPath();
+            ctx.moveTo(gx, 0);
+            ctx.lineTo(gx + h * 0.4, h);
+            ctx.stroke();
+          }
+        }
+
+        function scheduleNextAdvisor() {
+          if (deviceAdvisorTimer) {
+            window.clearTimeout(deviceAdvisorTimer);
+            deviceAdvisorTimer = null;
+          }
+          deviceAdvisorTimer = window.setTimeout(runAdvisorTyping, 10000);
+        }
+
+        function runAdvisorTyping() {
+          if (deviceAdvisorTimer) {
+            window.clearTimeout(deviceAdvisorTimer);
+            deviceAdvisorTimer = null;
+          }
+          if (deviceTypingTimer) {
+            window.clearTimeout(deviceTypingTimer);
+            deviceTypingTimer = null;
+          }
+          if (!deviceAdvisorOut) {
+            scheduleNextAdvisor();
+            return;
+          }
+          var pick =
+            DEVICE_ADVISOR_POOL[
+              Math.floor(Math.random() * DEVICE_ADVISOR_POOL.length)
+            ];
+          var full =
+            "[分析 · ANALYSIS]\n" +
+            pick.a +
+            "\n" +
+            (pick.aJa || "") +
+            "\n\n[推奨 · RECOMMENDATION]\n" +
+            pick.r +
+            "\n" +
+            (pick.rJa || "") +
+            "\n\n[タイマー · TIMER]\n" +
+            pick.t +
+            "\n" +
+            (pick.tJa || "");
+          if (reducedMotion()) {
+            deviceAdvisorOut.textContent = full;
+            scheduleNextAdvisor();
+            return;
+          }
+          if (deviceTypingTimer) {
+            window.clearTimeout(deviceTypingTimer);
+            deviceTypingTimer = null;
+          }
+          var i = 0;
+          deviceAdvisorOut.textContent = "";
+          function step() {
+            deviceAdvisorOut.textContent = full.slice(0, i);
+            i++;
+            if (i <= full.length) {
+              deviceTypingTimer = window.setTimeout(step, 16 + Math.random() * 8);
+            } else {
+              deviceTypingTimer = null;
+              scheduleNextAdvisor();
+            }
+          }
+          step();
+        }
+
+        function initDeviceAISync() {
+          updateDeviceEnvironmentVisibility(TIER_RANK[currentPlan] || 1);
+
+          if (deviceLoylyRange && deviceLoylyReadout) {
+            deviceLoylyReadout.textContent = deviceLoylyRange.value + "%";
+            deviceLoylyRange.addEventListener("change", function () {
+              appendDeviceLog(
+                "ヴィラノードへ送信：ロウリュ強度 " +
+                  deviceLoylyRange.value +
+                  "%（SIGNAL SENT — LÖYLY）"
+              );
+            });
+            deviceLoylyRange.addEventListener("input", function () {
+              deviceLoylyReadout.textContent = deviceLoylyRange.value + "%";
+            });
+          }
+
+          if (deviceVoidLightRange && deviceVoidLightReadout) {
+            deviceVoidLightReadout.textContent = deviceVoidLightRange.value + "%";
+            deviceVoidLightRange.addEventListener("input", function () {
+              deviceVoidLightReadout.textContent = deviceVoidLightRange.value + "%";
+            });
+            deviceVoidLightRange.addEventListener("change", function () {
+              appendDeviceLog(
+                "ヴィラノードへ送信：VOID照明 " +
+                  deviceVoidLightRange.value +
+                  "%（SIGNAL SENT — VOID LIGHT）"
+              );
+              pulseDeviceHaptic();
+            });
+          }
+
+          document.querySelectorAll(".device-chiller-btn").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              document.querySelectorAll(".device-chiller-btn").forEach(function (b) {
+                b.classList.remove("is-active");
+              });
+              btn.classList.add("is-active");
+              var mode = btn.getAttribute("data-chiller") || "";
+              var modeJa = mode === "digital" ? "単相デジタル" : "通常";
+              appendDeviceLog(
+                "ヴィラノードへ送信：チラー " +
+                  modeJa +
+                  "（CHILLER " +
+                  mode.toUpperCase() +
+                  "）"
+              );
+            });
+          });
+
+          if (deviceSilentToggle && deviceAiSyncSection) {
+            deviceSilentToggle.addEventListener("click", function () {
+              var on = deviceSilentToggle.getAttribute("aria-pressed") !== "true";
+              deviceSilentToggle.setAttribute("aria-pressed", on ? "true" : "false");
+              deviceAiSyncSection.classList.toggle("device-ai-sync--silent-active", on);
+              if (deviceSilentToggleText) {
+                deviceSilentToggleText.textContent = on
+                  ? "有効 / ON"
+                  : "オフ / OFF";
+              }
+              appendDeviceLog(
+                on
+                  ? "サイレントモード：有効（外界遮断・デトックス相当 · SILENT ACTIVE）"
+                  : "サイレントモード：オフ（SILENT OFF）"
+              );
+            });
+          }
+
+          if (deviceSosBtn) {
+            deviceSosBtn.addEventListener("click", function () {
+              appendDeviceLog(
+                "緊急SOS：コンシェルジュ中継へテスト送信をキュー（EMERGENCY SOS · demo）"
+              );
+              pulseDeviceHaptic();
+            });
+          }
+
+          window.setInterval(function () {
+            if (!deviceBlockedCount) return;
+            deviceBlockedTotal += Math.floor(1 + Math.random() * 5);
+            deviceBlockedCount.textContent = String(deviceBlockedTotal);
+          }, 60000);
+
+          appendDeviceLog(
+            "デバイス＆AI同期：チャネル正常（DEVICE & AI SYNC — channel nominal · demo）"
+          );
+          window.setTimeout(runAdvisorTyping, 1400);
+        }
+
+        function applyProfileFromPlan(plan) {
+          var p = PROFILE_DB[plan];
+          if (!p) return;
+
+          root.classList.toggle("mypage--plan-a", plan === "A");
+          root.classList.toggle("mypage--void-profile", plan === "SPLUS");
+          if (identityCard) {
+            identityCard.classList.toggle("identity-card--s-gold", plan === "S");
+          }
+
+          profileVitalsStatic.hr = p.staticHr;
+          profileVitalsStatic.temp = p.staticTemp;
+          profileVitalsStatic.o2 = p.staticO2;
+
+          var enc = '<span class="profile-encrypted">[ENCRYPTED]</span>';
+          var jaPlan = PLAN_LABELS_JA[plan] || plan;
+
+          if (plan === "SPLUS") {
+            if (profileDisplayName) profileDisplayName.textContent = p.displayName;
+            if (profileMemberId) profileMemberId.textContent = p.memberId;
+            if (profilePlanLine) {
+              profilePlanLine.textContent = jaPlan + " · " + p.biometricKey;
+            }
+            if (profileJob) profileJob.innerHTML = enc;
+            if (profileTagline) profileTagline.innerHTML = enc;
+            if (bioTerminalGrid) bioTerminalGrid.hidden = true;
+            if (bioNeuralSyncBlock) bioNeuralSyncBlock.hidden = false;
+            if (prefDietary) prefDietary.innerHTML = enc;
+            if (prefTemp) prefTemp.textContent = "NULL°K / VOID";
+          } else {
+            if (profileDisplayName) profileDisplayName.textContent = p.displayName;
+            if (profileMemberId) profileMemberId.textContent = p.memberId;
+            if (profilePlanLine) {
+              profilePlanLine.textContent = jaPlan + " · " + p.biometricKey;
+            }
+            if (profileJob) profileJob.textContent = p.job;
+            if (profileTagline) profileTagline.textContent = p.tagline;
+            if (bioTerminalGrid) bioTerminalGrid.hidden = false;
+            if (bioNeuralSyncBlock) bioNeuralSyncBlock.hidden = true;
+            if (bioBlood) bioBlood.textContent = p.blood;
+            if (bioRestHr) bioRestHr.textContent = String(p.staticHr) + " bpm（平常域）";
+            if (bioHeat) bioHeat.textContent = p.heatIndex;
+            if (bioCold) bioCold.textContent = p.coldRecovery;
+            if (prefDietary) prefDietary.textContent = p.dietary;
+            if (prefTemp) prefTemp.textContent = p.favTemp;
+          }
+
+          if (bioTerminalHint) {
+            if (plan === "A") {
+              bioTerminalHint.textContent =
+                "プランA: 数値は静的スナップショットです（ライブストリームなし）。";
+            } else if (plan === "B") {
+              bioTerminalHint.textContent =
+                "プランB: ステータスバーでヴィラ内酸素がライブ参照可能です。";
+            } else if (plan === "Y") {
+              bioTerminalHint.textContent =
+                "プランY: アメニティ保存と生体ログの相関が有効です。";
+            } else if (plan === "S") {
+              bioTerminalHint.textContent =
+                "プランS: Depth of Chill 解析とバトラーチャネルが連携しています。";
+            } else {
+              bioTerminalHint.textContent =
+                "S+: 生体グリッドはニューラル同期ルートに置換。VOID ノイズ下で観測されます。";
+            }
+          }
+
+          if (mentalArchiveState) {
+            mentalArchiveState.textContent =
+              "Neural Pattern · " + (p.neuralState || "—");
+          }
+
+          if (customizeSaveBtn) {
+            customizeSaveBtn.disabled = TIER_RANK[plan] < TIER_RANK.Y;
+          }
+          if (customizeSaveHint) {
+            if (TIER_RANK[plan] < TIER_RANK.Y) {
+              customizeSaveHint.textContent =
+                "プランY以上で「変更を保存」が有効になります。";
+            } else {
+              customizeSaveHint.textContent =
+                "照明・アロマ等を調整後、保存でプリセットを確定（デモ）。";
+            }
+          }
+          if (customizationControls) {
+            customizationControls.classList.toggle(
+              "customization-controls--save-only-locked",
+              TIER_RANK[plan] < TIER_RANK.Y
+            );
+          }
+
+          stopAvatarGlitchLoop();
+          if (plan === "SPLUS") {
+            startAvatarGlitchLoop();
+          }
+
+          if (deviceRingNeuralTrend) {
+            deviceRingNeuralTrend.textContent = p.neuralState || "—";
+          }
+        }
+
+        function commitPlan(plan) {
+          currentPlan = plan;
+          var rank = TIER_RANK[plan] || 1;
+
+          root.classList.toggle("mypage--splus", plan === "SPLUS");
+
+          document.querySelectorAll("[data-min-tier]").forEach(function (el) {
+            var need = TIER_RANK[el.getAttribute("data-min-tier")] || 1;
+            el.hidden = rank < need;
+          });
+
+          select.value = plan;
+          badge.textContent =
+            "現在の階層 — " + (PLAN_LABELS_JA[plan] || plan);
+
+          setUrlPlan(plan);
+
+          if (voidCrashOverlay) {
+            voidCrashOverlay.classList.remove(
+              "is-void-phase-black",
+              "is-void-phase-reboot",
+              "is-void-phase-flash"
+            );
+            voidCrashOverlay.setAttribute("aria-hidden", "true");
+          }
+          document.body.classList.remove("void-seq-active");
+          voidSequenceLock = false;
+
+          if (plan !== "SPLUS") {
+            cognitiveEpochStart = performance.now();
+          }
+
+          updateUpgradeUI(plan);
+          resetUpgradeRequestUI();
+
+          if (calendarSection && calToggleBtn) {
+            calendarSection.hidden = true;
+            calToggleBtn.textContent = "予約状況を見る";
+            calToggleBtn.setAttribute("aria-expanded", "false");
+          }
+
+          if (butlerTerminal) {
+            butlerTerminal.classList.remove("is-open");
+            butlerTerminal.setAttribute("aria-hidden", "true");
+          }
+          if (butlerFab) {
+            butlerFab.setAttribute("aria-expanded", "false");
+          }
+
+          if (rank < TIER_RANK.S && butlerTermLog) {
+            butlerTermLog.innerHTML = "";
+            butlerTermBootstrapped = false;
+          }
+
+          if (bmTerminal) {
+            bmTerminal.classList.remove("is-open");
+            bmTerminal.setAttribute("aria-hidden", "true");
+          }
+          if (bmFab) {
+            bmFab.setAttribute("aria-expanded", "false");
+          }
+          if (rank < TIER_RANK.SPLUS && bmTermLog) {
+            bmTermLog.innerHTML = "";
+            bmTermBootstrapped = false;
+          }
+
+          applyProfileFromPlan(plan);
+          showBiometricEntry(plan);
+          updateDeviceEnvironmentVisibility(rank);
+        }
+
+        function updateUpgradeUI(plan) {
+          var pct = UPGRADE_MATCH_PCT[plan];
+          if (pct == null) pct = UPGRADE_MATCH_PCT.A;
+          if (upgradeProgressFill) {
+            upgradeProgressFill.style.width = String(pct) + "%";
+          }
+          if (upgradeMatchPct) {
+            upgradeMatchPct.textContent = String(pct) + "%";
+          }
+        }
+
+        /** カスタマイズ変更時 · 画面隅のリモート同期メッセージ */
+        function pulseRemoteConfigToast() {
+          if (!remoteConfigToast) return;
+          remoteToastTimers.forEach(function (tid) {
+            if (tid) window.clearTimeout(tid);
+          });
+          remoteConfigToast.hidden = false;
+          remoteConfigToast.classList.add("is-visible");
+          remoteToastTimers[0] = window.setTimeout(function () {
+            remoteConfigToast.classList.remove("is-visible");
+            remoteToastTimers[1] = window.setTimeout(function () {
+              remoteConfigToast.hidden = true;
+            }, 480);
+          }, 2600);
+        }
+
+        function formatYen(n) {
+          return "¥" + Number(n).toLocaleString("ja-JP");
+        }
+
+        function parseYenFromTotalEl() {
+          if (!addonTotalYen) return 0;
+          var digits = String(addonTotalYen.textContent).replace(/[^\d]/g, "");
+          return Number(digits) || 0;
+        }
+
+        function animateAddonTotal(from, to) {
+          if (!addonTotalYen) return;
+          if (reducedMotion() || from === to) {
+            addonTotalYen.textContent = formatYen(to);
+            return;
+          }
+          var gen = ++addonTotalAnimGen;
+          addonTotalYen.classList.add("addon-total-value--tick");
+          var start = performance.now();
+          var dur = 480;
+          function step(now) {
+            if (gen !== addonTotalAnimGen) return;
+            var p = Math.min(1, (now - start) / dur);
+            var eased = 1 - Math.pow(1 - p, 3);
+            var v = Math.round(from + (to - from) * eased);
+            addonTotalYen.textContent = formatYen(v);
+            if (p < 1) {
+              requestAnimationFrame(step);
+            } else {
+              if (gen !== addonTotalAnimGen) return;
+              addonTotalYen.textContent = formatYen(to);
+              window.setTimeout(function () {
+                if (gen === addonTotalAnimGen) {
+                  addonTotalYen.classList.remove("addon-total-value--tick");
+                }
+              }, 140);
+            }
+          }
+          requestAnimationFrame(step);
+        }
+
+        function recalcAddonTotal() {
+          var sum = 0;
+          addonBtns.forEach(function (btn) {
+            if (btn.classList.contains("is-active")) {
+              sum += Number(btn.getAttribute("data-addon-price")) || 0;
+            }
+          });
+          animateAddonTotal(parseYenFromTotalEl(), sum);
+        }
+
+        function tickMembershipCapacity() {
+          if (!membershipCapacity || membershipCapacity.hidden) return;
+          if (Math.random() < 0.42) {
+            var d = Math.random() < 0.5 ? -1 : 1;
+            membershipActiveCount = Math.min(
+              membershipCap - 1,
+              Math.max(16, membershipActiveCount + d)
+            );
+          }
+          membershipCapacity.textContent =
+            "ACTIVE MEMBERS: " +
+            membershipActiveCount +
+            "/" +
+            membershipCap;
+          membershipCapacity.classList.add("is-live-tick");
+          window.setTimeout(function () {
+            membershipCapacity.classList.remove("is-live-tick");
+          }, 320);
+        }
+
+        function applyPlan(plan, skipReboot) {
+          if (!skipReboot && !initialBoot) {
+            select.value = currentPlan;
+            runReboot(function () {
+              commitPlan(plan);
+            });
+          } else {
+            commitPlan(plan);
+          }
+          initialBoot = false;
+        }
+
+        function fillBinaryStream() {
+          var s = "";
+          for (var i = 0; i < 900; i++) {
+            s += Math.random() > 0.5 ? "1" : "0";
+            if (i % 64 === 63) s += " ";
+          }
+          return s;
+        }
+
+        function runReboot(done) {
+          if (rebootLock) return;
+          rebootLock = true;
+          rebootOverlay.classList.add("is-active");
+          rebootOverlay.setAttribute("aria-hidden", "false");
+          var frames = 0;
+          var id = window.setInterval(function () {
+            rebootStream.textContent = fillBinaryStream();
+            frames++;
+            if (frames > 8) {
+              window.clearInterval(id);
+              rebootOverlay.classList.remove("is-active");
+              rebootOverlay.setAttribute("aria-hidden", "true");
+              rebootLock = false;
+              if (typeof done === "function") done();
+            }
+          }, 85);
+        }
+
+        function appendTermLine(text, cls) {
+          if (!butlerTermLog) return;
+          var p = document.createElement("p");
+          p.className = "butler-terminal__line " + (cls || "");
+          p.textContent = text;
+          butlerTermLog.appendChild(p);
+          butlerTermLog.scrollTop = butlerTermLog.scrollHeight;
+        }
+
+        function bootstrapButlerTerm() {
+          if (butlerTermBootstrapped || !butlerTermLog) return;
+          butlerTermBootstrapped = true;
+          appendTermLine(
+            "[system] セキュアチャネル確立 — デモセッション",
+            "butler-terminal__line--sys"
+          );
+          appendTermLine(
+            "[butler] ご用件を下のプロンプトから送信できます。",
+            "butler-terminal__line--sys"
+          );
+        }
+
+        function setButlerOpen(open) {
+          if (!butlerTerminal || !butlerFab) return;
+          if (open) bootstrapButlerTerm();
+          butlerTerminal.classList.toggle("is-open", open);
+          butlerTerminal.setAttribute("aria-hidden", open ? "false" : "true");
+          butlerFab.setAttribute("aria-expanded", open ? "true" : "false");
+          if (open && butlerTermInput) {
+            window.setTimeout(function () {
+              butlerTermInput.focus();
+            }, 120);
+          }
+        }
+
+        function sendButlerMessage() {
+          if (!butlerTermInput || !butlerTermLog) return;
+          var t = butlerTermInput.value.trim();
+          if (!t) return;
+          appendTermLine("> " + t, "butler-terminal__line--in");
+          butlerTermInput.value = "";
+          window.setTimeout(function () {
+            appendTermLine(
+              "[butler] 承知しました。スタッフに共有します（デモ）。",
+              "butler-terminal__line--sys"
+            );
+          }, 400 + Math.random() * 500);
+        }
+
+        function appendBmLine(text, cls) {
+          if (!bmTermLog) return;
+          var p = document.createElement("p");
+          p.className = "bm-terminal__line " + (cls || "");
+          p.textContent = text;
+          bmTermLog.appendChild(p);
+          bmTermLog.scrollTop = bmTermLog.scrollHeight;
+        }
+
+        function bootstrapBmTerm() {
+          if (bmTermBootstrapped || !bmTermLog) return;
+          bmTermBootstrapped = true;
+          appendBmLine(
+            "[bm] 非公開ルート — フィクション専用。実在の手配は行いません。",
+            "bm-terminal__line--warn"
+          );
+          appendBmLine(
+            "[bm] コマンドを入力してください（HELP で一覧）。",
+            "bm-terminal__line--warn"
+          );
+        }
+
+        function setBmOpen(open) {
+          if (!bmTerminal || !bmFab) return;
+          if (open) bootstrapBmTerm();
+          bmTerminal.classList.toggle("is-open", open);
+          bmTerminal.setAttribute("aria-hidden", open ? "false" : "true");
+          bmFab.setAttribute("aria-expanded", open ? "true" : "false");
+          if (open && bmTermInput) {
+            window.setTimeout(function () {
+              bmTermInput.focus();
+            }, 120);
+          }
+        }
+
+        function sendBmCommand() {
+          if (!bmTermInput || !bmTermLog) return;
+          var raw = bmTermInput.value.trim();
+          if (!raw) return;
+          var cmd = raw
+            .toUpperCase()
+            .replace(/\s+/g, "_")
+            .replace(/[^A-Z0-9_]/g, "");
+          appendBmLine("# " + raw, "bm-terminal__line--cmd");
+          bmTermInput.value = "";
+
+          function reply(lines, delay) {
+            window.setTimeout(function () {
+              lines.forEach(function (ln) {
+                appendBmLine(ln, "bm-terminal__line--warn");
+              });
+            }, delay || 320);
+          }
+
+          if (cmd === "HELP" || cmd === "?") {
+            reply([
+              "MIDNIGHT_FLOAT — 漆黒の湖・単独浮遊ボート（架空）",
+              "SENSORY_SILENCE — 全照明10分消灯・暗闇シミュレーション（架空）",
+            ]);
+            return;
+          }
+          if (cmd === "MIDNIGHT_FLOAT") {
+            reply([
+              "[queued] Midnight Lake Float — 手配キュー投入（デモ）",
+              "漆黒湖面・単独ボート。実在の水域・安全確保は行いません。",
+            ]);
+            return;
+          }
+          if (cmd === "SENSORY_SILENCE") {
+            reply([
+              "[queued] Sensory Silence — 照明フルカット10:00（デモ）",
+              "敷地内全光源オフ。フィクション上の演出のみです。",
+            ]);
+            return;
+          }
+          reply([
+            "不明なコマンド: " + raw,
+            "HELP で利用可能な架空リクエストを表示します。",
+          ]);
+        }
+
+        function initImmersionChart() {
+          var canvas = document.getElementById("immersionChart");
+          if (!canvas || typeof Chart === "undefined") return;
+          var labels = [];
+          var now = new Date();
+          for (var i = 13; i >= 0; i--) {
+            var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+            labels.push(
+              d.getMonth() + 1 + "/" + ("0" + d.getDate()).slice(-2)
+            );
+          }
+          var n = labels.length;
+          var d1 = [];
+          var d2 = [];
+          for (var j = 0; j < n; j++) {
+            d1.push(Math.round(44 + Math.random() * 36));
+            d2.push(Math.round(38 + Math.random() * 40));
+          }
+          immersionChart = new Chart(canvas.getContext("2d"), {
+            type: "line",
+            data: {
+              labels: labels,
+              datasets: [
+                {
+                  label: "没入指数",
+                  data: d1,
+                  tension: 0.38,
+                  fill: true,
+                  borderWidth: 1.5,
+                  pointRadius: 0,
+                  borderColor: "rgba(197, 160, 89, 0.92)",
+                  backgroundColor: "rgba(197, 160, 89, 0.14)",
+                },
+                {
+                  label: "静寂深度",
+                  data: d2,
+                  tension: 0.35,
+                  fill: true,
+                  borderWidth: 1.5,
+                  pointRadius: 0,
+                  borderColor: "rgba(130, 200, 175, 0.55)",
+                  backgroundColor: "rgba(130, 200, 175, 0.07)",
+                },
+              ],
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              animation: false,
+              interaction: { intersect: false, mode: "index" },
+              plugins: {
+                legend: {
+                  position: "top",
+                  labels: {
+                    color: "rgba(255,255,255,0.62)",
+                    font: {
+                      size: 10,
+                      family: "'Noto Sans JP', 'Space Grotesk', sans-serif",
+                    },
+                    boxWidth: 10,
+                    padding: 12,
+                  },
+                },
+              },
+              scales: {
+                x: {
+                  ticks: { color: "rgba(255,255,255,0.42)", maxRotation: 0 },
+                  grid: { color: "rgba(197, 160, 89, 0.08)" },
+                },
+                y: {
+                  min: 0,
+                  max: 100,
+                  ticks: { color: "rgba(255,255,255,0.42)" },
+                  grid: { color: "rgba(197, 160, 89, 0.06)" },
+                },
+              },
+            },
+          });
+        }
+
+        function buildCalendar() {
+          var cal = document.getElementById("miniCal");
+          if (!cal) return;
+          var days = ["日", "月", "火", "水", "木", "金", "土"];
+          days.forEach(function (d) {
+            var h = document.createElement("div");
+            h.className = "cal-grid__head";
+            h.textContent = d;
+            cal.appendChild(h);
+          });
+          var year = 2026;
+          var month = 3;
+          var first = new Date(year, month, 1).getDay();
+          var lastDate = new Date(year, month + 1, 0).getDate();
+          for (var i = 0; i < first; i++) {
+            var empty = document.createElement("div");
+            empty.className = "cal-grid__day cal-grid__day--muted";
+            empty.textContent = "·";
+            cal.appendChild(empty);
+          }
+          for (var d = 1; d <= lastDate; d++) {
+            var cell = document.createElement("div");
+            cell.className = "cal-grid__day";
+            cell.textContent = String(d);
+            if (d === 12 || d === 26) cell.classList.add("cal-grid__day--booked");
+            cal.appendChild(cell);
+          }
+        }
+
+        function jitter(key, fmt) {
+          var base = liveState[key];
+          var delta = (Math.random() - 0.5) * (fmt === "ppm" ? 6 : fmt === "c" ? 0.14 : 0.08);
+          var v = base + delta;
+          if (fmt === "pct") return v.toFixed(1) + "%";
+          if (fmt === "ppm") return Math.round(v) + " ppm";
+          if (fmt === "c") return v.toFixed(1) + "°C";
+          return String(v);
+        }
+
+        function tickStatusBar() {
+          if (currentPlan === "A") {
+            if (statusHr) statusHr.textContent = String(profileVitalsStatic.hr);
+            if (statusTemp) {
+              statusTemp.textContent = profileVitalsStatic.temp.toFixed(1);
+            }
+            return;
+          }
+          if (currentPlan === "SPLUS") {
+            if (statusHr) {
+              statusHr.textContent = String(
+                Math.floor(480 + Math.sin(eegPhase * 1.6) * 38 + Math.random() * 6)
+              );
+            }
+            if (statusTemp) {
+              statusTemp.textContent = (35.8 + Math.sin(eegPhase * 0.9) * 0.45).toFixed(1);
+            }
+            if (statusO2) {
+              statusO2.textContent = (19.8 + Math.random() * 1.4).toFixed(1);
+            }
+            return;
+          }
+          if (statusHr) {
+            statusHr.textContent = String(Math.round(66 + Math.random() * 14));
+          }
+          if (statusTemp) {
+            statusTemp.textContent = (36.2 + Math.random() * 0.55).toFixed(1);
+          }
+          if (statusO2) {
+            var o = liveState.o2 + (Math.random() - 0.5) * 0.12;
+            statusO2.textContent = o.toFixed(1);
+          }
+        }
+
+        function tickLive() {
+          tickStatusBar();
+          tickDeviceRingLiveBio();
+          pulseDeviceGlyphs();
+
+          document.querySelectorAll("[data-live]").forEach(function (el) {
+            var k = el.getAttribute("data-live");
+            if (k === "o2") el.textContent = jitter("o2", "pct");
+            else if (k === "hum") el.textContent = jitter("hum", "pct");
+            else if (k === "co2") el.textContent = jitter("co2", "ppm");
+            else if (k === "bench") el.textContent = jitter("bench", "c");
+            else if (k === "stone") el.textContent = jitter("stone", "c");
+            else if (k === "dew") el.textContent = jitter("dew", "c");
+            else if (k === "chiller") el.textContent = jitter("chiller", "c");
+          });
+
+          if (algoLegend && TIER_RANK[currentPlan] >= TIER_RANK.S) {
+            var stab = (0.82 + Math.random() * 0.06).toFixed(3);
+            var rec = (0.71 + Math.random() * 0.08).toFixed(3);
+            var neu = (0.24 + Math.random() * 0.12).toFixed(3);
+            algoLegend.textContent =
+              "安定度 " +
+              stab +
+              " · 回復指数 " +
+              rec +
+              " · 神経負荷 " +
+              neu +
+              "（デモ）";
+          }
+
+          if (eegLegend && currentPlan === "SPLUS") {
+            var beat = (0.12 + Math.random() * 0.08).toFixed(3);
+            var drift = (0.4 + Math.random() * 0.35).toFixed(2);
+            eegLegend.textContent =
+              "干渉ビート " + beat + " Hz · 位相ドリフト " + drift + " rad/s（デモ）";
+          }
+        }
+
+        function drawChillDepth() {
+          if (!chillDepthCanvas || TIER_RANK[currentPlan] < TIER_RANK.S) return;
+          var ctx = chillDepthCanvas.getContext("2d");
+          var w = chillDepthCanvas.width;
+          var h = chillDepthCanvas.height;
+          ctx.fillStyle = "rgba(0,0,0,0.35)";
+          ctx.fillRect(0, 0, w, h);
+
+          chillDepthPhase += reducedMotion() ? 0.03 : 0.055;
+          var v =
+            Math.sin(chillDepthPhase) * 0.42 +
+            Math.sin(chillDepthPhase * 1.9) * 0.22 +
+            (Math.random() - 0.5) * 0.05;
+          chillDepthData.push(v);
+          if (chillDepthData.length > 140) chillDepthData.shift();
+
+          ctx.strokeStyle = "rgba(197, 160, 89, 0.5)";
+          ctx.lineWidth = 1.25;
+          ctx.beginPath();
+          for (var i = 0; i < chillDepthData.length; i++) {
+            var x = (i / 140) * w;
+            var y = h * 0.72 - chillDepthData[i] * (h * 0.5);
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+
+          ctx.strokeStyle = "rgba(100, 180, 220, 0.35)";
+          ctx.beginPath();
+          for (var j = 0; j < chillDepthData.length; j++) {
+            var x2 = (j / 140) * w;
+            var y2 = h * 0.55 - chillDepthData[j] * 0.55 * (h * 0.42) - 8;
+            if (j === 0) ctx.moveTo(x2, y2);
+            else ctx.lineTo(x2, y2);
+          }
+          ctx.stroke();
+
+          ctx.fillStyle = "rgba(197, 160, 89, 0.08)";
+          ctx.beginPath();
+          ctx.moveTo(0, h);
+          for (var k = 0; k < chillDepthData.length; k++) {
+            var x3 = (k / 140) * w;
+            var y3 = h * 0.72 - chillDepthData[k] * (h * 0.5);
+            ctx.lineTo(x3, y3);
+          }
+          ctx.lineTo(w, h);
+          ctx.closePath();
+          ctx.fill();
+
+          if (chillDepthLegend && chillDepthData.length > 3) {
+            var tail = chillDepthData[chillDepthData.length - 1];
+            var depthRead = (0.62 + tail * 0.14).toFixed(3);
+            chillDepthLegend.textContent =
+              "Depth of Chill · 深さ指数 " + depthRead + " · 予測残響（デモ）";
+          }
+        }
+
+        var algoData = [];
+        var algoFrame = 0;
+
+        function drawAlgo() {
+          drawChillDepth();
+
+          if (algoCanvas && TIER_RANK[currentPlan] >= TIER_RANK.S) {
+            var ctx = algoCanvas.getContext("2d");
+            var w = algoCanvas.width;
+            var h = algoCanvas.height;
+            ctx.fillStyle = "rgba(0,0,0,0.25)";
+            ctx.fillRect(0, 0, w, h);
+
+            algoFrame += 0.08;
+            var val =
+              Math.sin(algoFrame) * 0.35 +
+              Math.sin(algoFrame * 1.7) * 0.18 +
+              (Math.random() - 0.5) * 0.06;
+            algoData.push(val);
+            if (algoData.length > 120) algoData.shift();
+
+            ctx.strokeStyle = "rgba(197, 160, 89, 0.45)";
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            for (var i = 0; i < algoData.length; i++) {
+              var x = (i / 120) * w;
+              var y = h / 2 - algoData[i] * (h * 0.38);
+              if (i === 0) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+
+            ctx.strokeStyle = "rgba(120, 200, 180, 0.35)";
+            ctx.beginPath();
+            for (var j = 0; j < algoData.length; j++) {
+              var x2 = (j / 120) * w;
+              var y2 = h / 2 - algoData[j] * 0.6 * (h * 0.32) - 12;
+              if (j === 0) ctx.moveTo(x2, y2);
+              else ctx.lineTo(x2, y2);
+            }
+            ctx.stroke();
+          }
+          requestAnimationFrame(drawAlgo);
+        }
+
+        var eegPhase = 0;
+
+        function formatCognitiveTime(secFloat) {
+          var totMs = Math.floor(secFloat * 1000);
+          var ms = totMs % 1000;
+          var totS = Math.floor(totMs / 1000);
+          var s = totS % 60;
+          var m = Math.floor(totS / 60) % 60;
+          var h = Math.floor(totS / 3600) % 100;
+          var pad2 = function (n) {
+            return (n < 10 ? "0" : "") + n;
+          };
+          var pad3 = function (n) {
+            if (n < 10) return "00" + n;
+            if (n < 100) return "0" + n;
+            return String(n);
+          };
+          return "T+" + pad2(h) + ":" + pad2(m) + ":" + pad2(s) + "." + pad3(ms);
+        }
+
+        function drawMentalArchive() {
+          if (!mentalArchiveCanvas) return;
+          var ctx = mentalArchiveCanvas.getContext("2d");
+          var w = mentalArchiveCanvas.width;
+          var h = mentalArchiveCanvas.height;
+          ctx.fillStyle = "rgba(0,0,0,0.55)";
+          ctx.fillRect(0, 0, w, h);
+          mentalPhase += reducedMotion() ? 0.018 : 0.045;
+
+          if (currentPlan === "SPLUS") {
+            ctx.strokeStyle = "rgba(210, 90, 110, 0.55)";
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            var step = reducedMotion() ? 4 : 2;
+            for (var x = 0; x < w; x += step) {
+              var y = h / 2 + (Math.random() - 0.5) * h * 0.62;
+              if (x === 0) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+            if (Math.sin(performance.now() / 900) > 0.55) {
+              ctx.strokeStyle = "rgba(197, 160, 89, 0.35)";
+              ctx.beginPath();
+              ctx.moveTo(0, h / 2);
+              ctx.lineTo(w, h / 2);
+              ctx.stroke();
+            }
+            return;
+          }
+
+          var freq =
+            currentPlan === "A"
+              ? 0.035
+              : currentPlan === "B"
+                ? 0.062
+                : currentPlan === "Y"
+                  ? 0.095
+                  : 0.078;
+          ctx.strokeStyle = "rgba(130, 200, 175, 0.55)";
+          ctx.lineWidth = 1.15;
+          ctx.beginPath();
+          for (var i = 0; i < w; i += 2) {
+            var t = i * freq + mentalPhase;
+            var yy =
+              h / 2 +
+              Math.sin(t) * h * 0.26 +
+              Math.sin(t * 2.4) * h * 0.11;
+            if (i === 0) ctx.moveTo(i, yy);
+            else ctx.lineTo(i, yy);
+          }
+          ctx.stroke();
+        }
+
+        function drawBioNeuralSync() {
+          if (
+            !bioNeuralSyncCanvas ||
+            currentPlan !== "SPLUS" ||
+            (bioNeuralSyncBlock && bioNeuralSyncBlock.hidden)
+          ) {
+            return;
+          }
+          var ctx = bioNeuralSyncCanvas.getContext("2d");
+          var w = bioNeuralSyncCanvas.width;
+          var h = bioNeuralSyncCanvas.height;
+          ctx.fillStyle = "rgba(0, 0, 0, 0.65)";
+          ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = "rgba(220, 120, 140, 0.25)";
+          for (var row = 0; row < h; row += 2) {
+            ctx.fillRect(Math.random() * (w - 4), row, 3 + Math.random() * 36, 1.2);
+          }
+          ctx.strokeStyle = "rgba(197, 160, 89, 0.4)";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          for (var lx = 0; lx < w; lx += 2) {
+            var ty = h / 2 + Math.sin(lx * 0.09 + eegPhase * 2.1) * h * 0.35;
+            if (lx === 0) ctx.moveTo(lx, ty);
+            else ctx.lineTo(lx, ty);
+          }
+          ctx.stroke();
+        }
+
+        function drawStatusNeuralMini() {
+          if (!statusNeuralCanvas || currentPlan !== "SPLUS") return;
+          var ctx = statusNeuralCanvas.getContext("2d");
+          var w = statusNeuralCanvas.width;
+          var h = statusNeuralCanvas.height;
+          ctx.fillStyle = "rgba(0,0,0,0.55)";
+          ctx.fillRect(0, 0, w, h);
+          ctx.globalCompositeOperation = "lighter";
+          var colors = [
+            "rgba(130,200,255,0.55)",
+            "rgba(197,160,89,0.6)",
+            "rgba(190,120,255,0.45)",
+          ];
+          for (var L = 0; L < 3; L++) {
+            ctx.strokeStyle = colors[L];
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            for (var x = 0; x < w; x += 1) {
+              var t = x * (0.11 + L * 0.045) + eegPhase * (1.15 + L * 0.25);
+              var y =
+                h / 2 +
+                Math.sin(t) * (h * 0.36) +
+                Math.sin(t * 2.35 + L) * (h * 0.14);
+              if (x === 0) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+          }
+          ctx.globalCompositeOperation = "source-over";
+        }
+
+        function pushSplusSyslog(text) {
+          if (!splusSyslogHost || currentPlan !== "SPLUS") return;
+          var line = document.createElement("div");
+          line.className = "splus-syslog-line";
+          line.textContent = text;
+          splusSyslogHost.appendChild(line);
+          while (splusSyslogHost.children.length > 14) {
+            splusSyslogHost.removeChild(splusSyslogHost.firstChild);
+          }
+        }
+
+        function drawEeg() {
+          eegPhase += reducedMotion() ? 0.08 : 0.17;
+          drawMentalArchive();
+          drawBioNeuralSync();
+          drawDeviceRingNeural();
+          drawStatusNeuralMini();
+
+          if (currentPlan === "SPLUS" && cognitiveTimeReadout) {
+            var cogSec = ((performance.now() - cognitiveEpochStart) / 1000) * COGNITIVE_RATE;
+            cognitiveTimeReadout.textContent = formatCognitiveTime(cogSec);
+          }
+
+          if (!eegCanvas) {
+            requestAnimationFrame(drawEeg);
+            return;
+          }
+
+          if (currentPlan !== "SPLUS") {
+            requestAnimationFrame(drawEeg);
+            return;
+          }
+
+          var ctx = eegCanvas.getContext("2d");
+          var w = eegCanvas.width;
+          var h = eegCanvas.height;
+          ctx.fillStyle = "rgba(0,0,0,0.4)";
+          ctx.fillRect(0, 0, w, h);
+
+          ctx.globalCompositeOperation = "lighter";
+          var layers = [
+            { k: 0.028, v: 1.05, amp: 0.26, f2: 2.2, a2: 0.11, col: "rgba(120,200,255,0.22)" },
+            { k: 0.033, v: 1.2, amp: 0.24, f2: 2.7, a2: 0.1, col: "rgba(197,160,89,0.28)" },
+            { k: 0.0375, v: 0.95, amp: 0.22, f2: 3.1, a2: 0.09, col: "rgba(180,110,230,0.2)" },
+            { k: 0.041, v: 1.35, amp: 0.2, f2: 1.9, a2: 0.08, col: "rgba(100,220,190,0.18)" },
+            { k: 0.046, v: 1.1, amp: 0.18, f2: 4.2, a2: 0.07, col: "rgba(230,180,120,0.16)" },
+          ];
+          for (var Li = 0; Li < layers.length; Li++) {
+            var ly = layers[Li];
+            ctx.strokeStyle = ly.col;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            for (var x = 0; x < w; x += 1) {
+              var t = x * ly.k + eegPhase * ly.v;
+              var y =
+                h / 2 +
+                Math.sin(t) * h * ly.amp +
+                Math.sin(t * ly.f2 + Li * 0.7) * h * ly.a2 +
+                Math.sin(x * 0.079 + eegPhase * 1.08) *
+                  Math.sin(x * 0.081 - eegPhase * 0.97) *
+                  h *
+                  0.04;
+              if (x === 0) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+          }
+          ctx.globalCompositeOperation = "source-over";
+
+          ctx.strokeStyle = "rgba(255,255,255,0.06)";
+          ctx.lineWidth = 0.5;
+          for (var fy = 0; fy < h; fy += 3) {
+            ctx.beginPath();
+            for (var x2 = 0; x2 < w; x2 += 2) {
+              var mo =
+                Math.sin(x2 * 0.065 + eegPhase) * Math.sin(x2 * 0.063 - eegPhase * 1.03);
+              var yy = fy + mo * 5 + Math.sin(fy * 0.08 + eegPhase * 0.5) * 2;
+              if (x2 === 0) ctx.moveTo(x2, yy);
+              else ctx.lineTo(x2, yy);
+            }
+            ctx.stroke();
+          }
+
+          requestAnimationFrame(drawEeg);
+        }
+
+        function runVoidSequence() {
+          if (!voidCrashOverlay || voidSequenceLock) return;
+          if (reducedMotion()) {
+            voidSequenceLock = true;
+            voidCrashOverlay.classList.add("is-void-phase-black");
+            voidCrashOverlay.setAttribute("aria-hidden", "false");
+            document.body.classList.add("void-seq-active");
+            window.setTimeout(function () {
+              voidCrashOverlay.classList.remove("is-void-phase-black");
+              voidCrashOverlay.setAttribute("aria-hidden", "true");
+              document.body.classList.remove("void-seq-active");
+              cognitiveEpochStart = performance.now();
+              voidSequenceLock = false;
+              pushSplusSyslog("SYSTEM: VOID ACK — COGNITIVE CLOCK RESET");
+            }, 400);
+            return;
+          }
+          voidSequenceLock = true;
+          voidCrashOverlay.classList.remove(
+            "is-void-phase-black",
+            "is-void-phase-reboot",
+            "is-void-phase-flash"
+          );
+          voidCrashOverlay.setAttribute("aria-hidden", "false");
+          voidCrashOverlay.classList.add("is-void-phase-black");
+          document.body.classList.add("void-seq-active");
+          window.setTimeout(function () {
+            voidCrashOverlay.classList.add("is-void-phase-reboot");
+          }, 550);
+          window.setTimeout(function () {
+            voidCrashOverlay.classList.remove(
+              "is-void-phase-black",
+              "is-void-phase-reboot"
+            );
+            voidCrashOverlay.classList.add("is-void-phase-flash");
+          }, 1500);
+          window.setTimeout(function () {
+            voidCrashOverlay.classList.remove("is-void-phase-flash", "is-void-phase-black");
+            voidCrashOverlay.setAttribute("aria-hidden", "true");
+            document.body.classList.remove("void-seq-active");
+            cognitiveEpochStart = performance.now();
+            voidSequenceLock = false;
+            pushSplusSyslog("SYSTEM: KERNEL WARM — CONSCIOUSNESS STACK RELOADED");
+          }, 2280);
+        }
+
+        buildCalendar();
+        applyPlan(parsePlanFromUrl(), true);
+        initImmersionChart();
+        initDeviceAISync();
+
+        window.setInterval(function () {
+          if (!immersionChart || !immersionChart.data || !immersionChart.data.datasets) return;
+          immersionChart.data.datasets.forEach(function (ds) {
+            ds.data = ds.data.map(function (v) {
+              return Math.min(100, Math.max(0, v + (Math.random() - 0.5) * 2.2));
+            });
+          });
+          immersionChart.update("none");
+        }, 2800);
+
+        if (calToggleBtn && calendarSection) {
+          calToggleBtn.addEventListener("click", function () {
+            calendarSection.hidden = !calendarSection.hidden;
+            var isOpen = !calendarSection.hidden;
+            calToggleBtn.textContent = isOpen ? "予約状況を閉じる" : "予約状況を見る";
+            calToggleBtn.setAttribute("aria-expanded", String(isOpen));
+            if (isOpen) {
+              window.setTimeout(function () {
+                calendarSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
+              }, 80);
+            }
+          });
+        }
+
+        select.addEventListener("change", function () {
+          var next = select.value;
+          select.value = currentPlan;
+          applyPlan(next, false);
+        });
+
+        if (cctRange && cctReadout) {
+          cctRange.addEventListener("input", function () {
+            cctReadout.textContent = cctRange.value + "K";
+          });
+        }
+        if (volRange && volReadout) {
+          volRange.addEventListener("input", function () {
+            volReadout.textContent = Number(volRange.value).toFixed(1) + " dB";
+          });
+        }
+
+        if (goldLuxRange && goldLuxReadout && root) {
+          root.style.setProperty("--gold-lux", String(Number(goldLuxRange.value) / 100));
+          goldLuxRange.addEventListener("input", function () {
+            var pct = Number(goldLuxRange.value);
+            root.style.setProperty("--gold-lux", String(pct / 100));
+            goldLuxReadout.textContent = pct + "%";
+          });
+        }
+
+        if (butlerFab && butlerTerminal) {
+          butlerFab.addEventListener("click", function () {
+            var open = !butlerTerminal.classList.contains("is-open");
+            setButlerOpen(open);
+          });
+        }
+        if (butlerClose) {
+          butlerClose.addEventListener("click", function () {
+            setButlerOpen(false);
+          });
+        }
+        if (butlerTermSend) {
+          butlerTermSend.addEventListener("click", sendButlerMessage);
+        }
+        if (butlerTermInput) {
+          butlerTermInput.addEventListener("keydown", function (e) {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              sendButlerMessage();
+            }
+          });
+        }
+
+        if (chatSend && chatInput && chatLog) {
+          chatSend.addEventListener("click", function () {
+            var t = chatInput.value.trim();
+            if (!t) return;
+            var b = document.createElement("div");
+            b.className = "chat-bubble chat-bubble--me";
+            b.textContent = t;
+            chatLog.appendChild(b);
+            chatInput.value = "";
+            chatLog.scrollTop = chatLog.scrollHeight;
+          });
+        }
+
+        if (stayForm) {
+          stayForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            window.alert("デモ：宿泊リクエストを受け付けました（実際の予約は行われません）。");
+          });
+        }
+
+        if (blackboxBtn) {
+          blackboxBtn.addEventListener("click", function () {
+            window.alert(
+              "The Black Box\n\n状態：施錠中（デモ）\n招待シグナルと脳波閾値の照合が完了するまで解錠できません。"
+            );
+          });
+        }
+
+        if (saunaTempPre && saunaTempPreReadout) {
+          saunaTempPre.addEventListener("input", function () {
+            saunaTempPreReadout.textContent = saunaTempPre.value + "°C";
+          });
+          saunaTempPre.addEventListener("change", function () {
+            pulseRemoteConfigToast();
+          });
+        }
+
+        scentSegments.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var scent = btn.getAttribute("data-scent") || "";
+            scentSegments.forEach(function (b) {
+              b.classList.toggle("is-active", b === btn);
+            });
+            pulseRemoteConfigToast();
+          });
+        });
+
+        linenBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var linen = btn.getAttribute("data-linen") || "";
+            linenBtns.forEach(function (b) {
+              b.classList.toggle("is-active", b === btn);
+            });
+            pulseRemoteConfigToast();
+          });
+        });
+
+        if (preCctRange && preCctReadout) {
+          preCctRange.addEventListener("input", function () {
+            preCctReadout.textContent = preCctRange.value + "K";
+          });
+          preCctRange.addEventListener("change", function () {
+            pulseRemoteConfigToast();
+          });
+        }
+        if (preLightLevelRange && preLightLevelReadout) {
+          preLightLevelRange.addEventListener("input", function () {
+            preLightLevelReadout.textContent = preLightLevelRange.value + "%";
+          });
+          preLightLevelRange.addEventListener("change", function () {
+            pulseRemoteConfigToast();
+          });
+        }
+
+        addonBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            btn.classList.toggle("is-active");
+            recalcAddonTotal();
+          });
+        });
+        recalcAddonTotal();
+
+        if (customizeSaveBtn) {
+          customizeSaveBtn.addEventListener("click", function () {
+            if (customizeSaveBtn.disabled) return;
+            pulseRemoteConfigToast();
+            if (customizeSaveHint) {
+              customizeSaveHint.textContent =
+                "保存しました（デモ）— " +
+                new Date().toLocaleTimeString("ja-JP", {
+                  hour: "2-digit",
+                  minute: "2-digit",
+                  second: "2-digit",
+                });
+            }
+          });
+        }
+
+        if (upgradeRequestBtn && upgradeRequestStatus) {
+          upgradeRequestBtn.addEventListener("click", function () {
+            if (upgradeRequestBtn.disabled) return;
+            upgradeRequestBtn.disabled = true;
+            upgradeRequestBtn.setAttribute("aria-busy", "true");
+            upgradeRequestStatus.textContent = "ANALYZING...";
+            upgradeRequestStatus.classList.add("is-analyzing");
+            upgradeAnalyzeTimer = window.setTimeout(function () {
+              upgradeAnalyzeTimer = null;
+              upgradeRequestStatus.classList.remove("is-analyzing");
+              upgradeRequestStatus.textContent =
+                "申請を受け付けました（デモ）。審査結果は別途ご連絡します。";
+              upgradeRequestBtn.disabled = false;
+              upgradeRequestBtn.removeAttribute("aria-busy");
+            }, 2600);
+          });
+        }
+
+        window.setInterval(tickMembershipCapacity, 2400);
+
+        window.setInterval(function () {
+          if (currentPlan !== "SPLUS" || !splusSyslogHost || splusSyslogHost.hidden) {
+            return;
+          }
+          var msg;
+          if (Math.random() < 0.22) {
+            msg =
+              "CONSCIOUSNESS ADAPTATION: " +
+              Math.floor(88 + Math.random() * 12) +
+              "%";
+          } else {
+            msg = SYSLOG_POOL[Math.floor(Math.random() * SYSLOG_POOL.length)];
+          }
+          pushSplusSyslog(msg);
+        }, 1650);
+
+        if (voidExecuteBtn) {
+          voidExecuteBtn.addEventListener("click", runVoidSequence);
+        }
+
+        if (hijackLakeAudio) {
+          hijackLakeAudio.addEventListener("change", function () {
+            pushSplusSyslog(
+              "SOURCE · LAKE BOTTOM AUDIO — " +
+                (hijackLakeAudio.checked ? "ENGAGED" : "STANDBY")
+            );
+          });
+        }
+        if (hijackDroneView) {
+          hijackDroneView.addEventListener("change", function () {
+            pushSplusSyslog(
+              "SOURCE · DRONE VIEW — " +
+                (hijackDroneView.checked ? "ENGAGED" : "STANDBY")
+            );
+          });
+        }
+
+        if (bmFab && bmTerminal) {
+          bmFab.addEventListener("click", function () {
+            var open = !bmTerminal.classList.contains("is-open");
+            setBmOpen(open);
+          });
+        }
+        if (bmClose) {
+          bmClose.addEventListener("click", function () {
+            setBmOpen(false);
+          });
+        }
+        if (bmTermSend) {
+          bmTermSend.addEventListener("click", sendBmCommand);
+        }
+        if (bmTermInput) {
+          bmTermInput.addEventListener("keydown", function (e) {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              sendBmCommand();
+            }
+          });
+        }
+
+        window.setInterval(tickLive, 900);
+        requestAnimationFrame(drawAlgo);
+        requestAnimationFrame(drawEeg);
+      })();
+    </script>
+  </body>
+</html>
